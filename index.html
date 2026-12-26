@@ -83,7 +83,7 @@ nav a:hover{color:var(--candle)}
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="Studio MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>Studio MiMesia</b></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><i></i><i></i><i></i></button>
-  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#approfondimenti">Approfondimenti</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#approfondimenti">Approfondimenti</a><a href="#domande">Domande</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
 </div></header>
 
 <main>
@@ -432,13 +432,20 @@ ha un centro</div></div>
     <p class="soft st-lead" data-k="approfondimenti.pagina.testo">Un luogo dove fermarsi a pensare.</p>
     <div class="st-rooms" id="st-rooms"></div>
     <div class="st-latest" id="st-latest"></div>
-    <section class="st-qa" id="domande"></section>
+    <a class="st-qa-link" href="#domande"><span class="hand">senza nome, senza giudizio</span><b>Le domande che non osi fare</b><span>Scrivi una domanda in forma anonima e leggi le risposte di Caterina →</span></a>
     <section class="st-dict" id="dizionario"></section>
     <section class="st-books" id="letture"></section>
   </div>
   <div id="st-page" hidden></div>
   <div id="st-anchors" hidden></div>
   <div hidden><i id="area-riservata"></i></div>
+</div></section>
+</div>
+
+<!-- ============ DOMANDE ANONIME ============ -->
+<div data-view="domande" hidden>
+<section class="band qa-page"><div class="wrap">
+  <section class="st-qa" id="domande"></section>
 </div></section>
 </div>
 
@@ -1101,6 +1108,12 @@ html[data-ora=notte] .ora-line::before,html[data-ora=sera] .ora-line::before{bac
 .ap .bd p{margin:0}
 .ap .bd a{display:inline-block;margin-top:14px;color:#ffd3a8;font-weight:600}
 @media(max-width:860px){.ap-list{grid-template-columns:1fr}.ap .bd{padding:0 20px 20px 20px}}
+.st-qa-link{display:flex;flex-direction:column;gap:6px;margin-top:70px;padding:clamp(22px,4vw,34px);border-radius:30px;background:linear-gradient(160deg,rgba(122,84,179,.28),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}
+.st-qa-link b{font:400 clamp(26px,4vw,34px)/1.15 Fraunces,Georgia,serif}
+.st-qa-link span:last-child{color:rgba(239,233,243,.8)}
+.st-qa-link:hover{background:linear-gradient(160deg,rgba(122,84,179,.4),rgba(255,255,255,.06))}
+.qa-page .st-qa{margin-top:0}
+.qa-page .st-qa .st-h{font-size:clamp(34px,6vw,56px);line-height:1.08}
 .st-qa{margin-top:70px;padding:clamp(26px,4vw,44px);border-radius:34px;background:linear-gradient(160deg,rgba(122,84,179,.28),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1)}
 .qa-form{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:640px}
 .qa-form textarea{min-height:140px;border-radius:20px;border:1.5px solid rgba(255,255,255,.28);background:rgba(15,10,24,.35);color:#fff;font:400 18px/1.5 Figtree,sans-serif;padding:16px 18px;resize:vertical;outline:none}
@@ -1930,6 +1943,7 @@ try{const ST=SITE.sito||{},C=window.CIELO,el=document.getElementById('ora-line')
  const md=t=>{const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML.split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')};
  const fd=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})};
  const t0=Date.now();
+ document.querySelectorAll('.st-qa-link').forEach(a=>{const h=a.querySelector('.hand'),b=a.querySelector('b');if(DQ.etichetta)h.textContent=DQ.etichetta;if(DQ.titolo)b.textContent=DQ.titolo});
  qa.innerHTML='<p class="hand">'+E(DQ.etichetta||'senza nome, senza giudizio')+'</p><h2 class="st-h">'+E(DQ.titolo||'Le domande che non osi fare')+'</h2><p class="soft" style="max-width:36em">'+E(DQ.testo||'C’è una domanda che ti porti dentro e non sai a chi fare? Scrivila qui, in forma anonima. Caterina sceglierà alcune domande e risponderà in questa pagina, senza alcun riferimento a chi l’ha scritta.')+'</p>'+
   (ON?'<form class="qa-form" id="qa-f" novalidate><label class="st-lab" for="qa-t" style="position:absolute;left:-9999px">La tua domanda</label><textarea id="qa-t" maxlength="1500" placeholder="Scrivi qui la tua domanda…" required></textarea>'+
    (rooms.length?'<select id="qa-r" aria-label="Argomento (facoltativo)"><option value="">Argomento: non so</option>'+rooms.map(r=>'<option value="'+E(r.id)+'">'+E(r.nome)+'</option>').join('')+'</select>':'')+
