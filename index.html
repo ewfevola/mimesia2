@@ -298,6 +298,12 @@ e Psicoterapia</span></div>
 .steps h3{font-size:26px;margin:10px 0 4px;color:#fff}.steps p{margin:0;color:#d9c9ee}
 @media(max-width:860px){.steps{grid-template-columns:1fr}}
 </style>
+<section class="band" id="approcci"><div class="wrap">
+  <p class="hand" data-k="chisono.approcci.etichetta">gli strumenti che uso</p>
+  <h2 data-k="chisono.approcci.titolo">Come lavoro</h2>
+  <p class="soft ap-lead" data-k="chisono.approcci.testo">Non esiste un solo modo di stare meglio. Questi sono gli approcci da cui attingo, scelti e intrecciati in base alla persona che ho davanti e al momento che sta vivendo.</p>
+  <div class="ap-list" id="ap-list"></div>
+</div></section>
 <section class="band" id="percorso"><div class="wrap">
   <p class="hand" data-k="chisono.percorso.etichetta">un passo alla volta</p>
   <h2 data-k="chisono.percorso.titolo">Il percorso individuale</h2>
@@ -426,11 +432,13 @@ ha un centro</div></div>
     <p class="soft st-lead" data-k="approfondimenti.pagina.testo">Un luogo dove fermarsi a pensare.</p>
     <div class="st-rooms" id="st-rooms"></div>
     <div class="st-latest" id="st-latest"></div>
+    <section class="st-qa" id="domande"></section>
     <section class="st-dict" id="dizionario"></section>
     <section class="st-books" id="letture"></section>
   </div>
   <div id="st-page" hidden></div>
   <div id="st-anchors" hidden></div>
+  <div hidden><i id="area-riservata"></i></div>
 </div></section>
 </div>
 
@@ -1075,6 +1083,48 @@ html[data-ora=notte] .ora-line::before,html[data-ora=sera] .ora-line::before{bac
 .st-roomhead{border-radius:30px;padding:clamp(26px,4vw,44px);margin-bottom:30px;color:#fff}
 .st-roomhead h1{margin:.1em 0 .25em!important}
 @media(max-width:860px){.st-rooms{grid-template-columns:1fr}.st-room{min-height:330px;border-radius:110px 110px 26px 26px}.st-arts{grid-template-columns:1fr}.st-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.st-body{font-size:18px}}
+</style>
+<style id="domande-css">
+#approcci{background:linear-gradient(180deg,#3a2f4f,#45385c)}
+.ap-lead{max-width:38em}
+.ap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.ap{border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.ap summary{list-style:none;cursor:pointer;padding:22px 22px 20px;display:flex;gap:16px;align-items:flex-start}
+.ap summary::-webkit-details-marker{display:none}
+.ap .dot{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:italic 400 20px Fraunces,Georgia,serif;color:#fff}
+.ap h3{margin:0 0 4px;font:400 24px/1.2 Fraunces,Georgia,serif;color:#fff}
+.ap .br{margin:0;color:var(--soft);font-size:16px}
+.ap .pl{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff;transition:transform .3s}
+.ap[open] .pl{transform:rotate(45deg)}
+.ap .bd{padding:0 22px 22px 84px;color:rgba(239,233,243,.92);font-size:16.5px;line-height:1.65}
+.ap .bd h4{margin:14px 0 4px;font:600 13px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f0b48a}
+.ap .bd p{margin:0}
+.ap .bd a{display:inline-block;margin-top:14px;color:#ffd3a8;font-weight:600}
+@media(max-width:860px){.ap-list{grid-template-columns:1fr}.ap .bd{padding:0 20px 20px 20px}}
+.st-qa{margin-top:70px;padding:clamp(26px,4vw,44px);border-radius:34px;background:linear-gradient(160deg,rgba(122,84,179,.28),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1)}
+.qa-form{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:640px}
+.qa-form textarea{min-height:140px;border-radius:20px;border:1.5px solid rgba(255,255,255,.28);background:rgba(15,10,24,.35);color:#fff;font:400 18px/1.5 Figtree,sans-serif;padding:16px 18px;resize:vertical;outline:none}
+.qa-form textarea:focus{border-color:#ffd3a8}
+.qa-form select{align-self:flex-start;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(15,10,24,.35);color:#fff;font:500 15px Figtree,sans-serif;padding:10px 14px;color-scheme:dark}
+.qa-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.qa-note{margin:0;font-size:14px;color:rgba(239,233,243,.75)}
+.qa-sos{margin:0;font-size:14px;color:#ffe2c9;background:rgba(224,125,74,.14);border-radius:14px;padding:10px 14px}
+.qa-ok{margin:14px 0 0;font:italic 400 19px/1.45 Fraunces,Georgia,serif;color:#ffe2c9}
+.qa-list{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+.qa-item{border-radius:22px;background:rgba(15,10,24,.3);border:1px solid rgba(255,255,255,.08)}
+.qa-item summary{list-style:none;cursor:pointer;padding:18px 20px;font:italic 400 20px/1.35 Fraunces,Georgia,serif;color:#fff}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary::before{content:"“";color:#f0b48a;margin-right:4px}
+.qa-item .st-body{padding:0 20px 18px;font-size:17px}
+.qa-item .m{padding:0 20px 18px;margin:0;font-size:13px;color:rgba(239,233,243,.6)}
+.adm-box{max-width:760px;margin:0 auto}
+.adm-row{border-radius:20px;background:rgba(255,255,255,.07);padding:16px 18px;margin-top:12px}
+.adm-row.new{border-left:4px solid #f0b48a}
+.adm-row p{margin:0 0 10px;white-space:pre-line;font-size:17px;line-height:1.55;color:#fff}
+.adm-row .m{font-size:13px;color:rgba(239,233,243,.65);margin-bottom:10px}
+.adm-row button{margin:0 8px 0 0;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:7px 12px;font:600 13px Figtree,sans-serif;cursor:pointer}
+.adm-key{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.adm-key input{flex:1;min-width:200px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(15,10,24,.35);color:#fff;padding:12px 16px;font:500 16px Figtree,sans-serif}
 </style>
 <script>
 /* ===== Contenuti modificabili da Pages CMS (cartella data/) ===== */
@@ -1838,6 +1888,71 @@ try{const ST=SITE.sito||{},C=window.CIELO,el=document.getElementById('ora-line')
  /* link condivisi: ?leggi=…, ?parola=…, ?stanza=… */
  const Q=new URLSearchParams(location.search),go=Q.get('leggi')?'articolo-'+Q.get('leggi'):Q.get('parola')?'parola-'+Q.get('parola'):Q.get('stanza')?'stanza-'+Q.get('stanza'):'';
  if(go&&document.getElementById(go)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{window.__h='#'+go;const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},50)}
+}}
+/* ===== Come lavoro (Chi sono) ===== */
+{const box=document.getElementById('ap-list');if(box){
+ const C=(SITE.chisono&&SITE.chisono.approcci)||{},E=escH;
+ const DEF=[
+  {nome:'Psicoterapia integrata',breve:'Un percorso costruito sulla persona, non su un metodo.',cosa:'Un approccio integrato mette in dialogo strumenti di orientamenti diversi, scelti in base alla persona e al momento che sta vivendo, invece di adattare la persona a un unico metodo.',come:'Colloqui individuali in cui si costruisce insieme un percorso: si parte da ciò che porti oggi e si decide passo dopo passo dove andare.',perchi:'Per chi attraversa un periodo difficile, un cambiamento, o desidera semplicemente conoscersi meglio.',link:'#contatti',linkt:'Fissa un primo colloquio'},
+  {nome:'Gestalt',breve:'Accorgersi di come stiamo, qui e ora.',cosa:'La Gestalt guarda a ciò che accade nel presente: cosa sentiamo, cosa pensiamo, cosa fa il corpo mentre parliamo. Più che cercare spiegazioni, aiuta ad accorgersi di come entriamo in contatto con noi stessi e con gli altri.',come:'Attenzione al momento presente, al corpo e alle emozioni; a volte piccoli esperimenti, come dare voce a una parte di sé.',perchi:'Per chi sente di ripetere schemi nelle relazioni o fatica a riconoscere e a esprimere ciò che prova.',link:'#pratiche',linkt:'Prova la pratica di Radicamento'},
+  {nome:'Mindfulness e meditazione',breve:'Allenare l’attenzione, con gentilezza.',cosa:'La mindfulness è la capacità di portare attenzione al momento presente, con curiosità e senza giudizio. Si allena con la pratica, come un muscolo.',come:'Pratiche di respiro, ascolto del corpo e meditazione guidata, negli incontri individuali e nei gruppi.',perchi:'Per chi vive periodi di stress, pensieri che non si fermano, difficoltà a rallentare.',link:'#pratiche',linkt:'Inizia da una pratica guidata'},
+  {nome:'Scrittura narrativa',breve:'Raccontarsi per ritrovarsi.',cosa:'Scrivere la propria storia aiuta a mettere ordine, a guardarla da un’altra distanza e a trovare parole nuove per ciò che si vive.',come:'Laboratori di gruppo come “Da dove nascono le Storie” e “A parole tue”, con proposte di scrittura e momenti di condivisione.',perchi:'Per chi ama le parole, e anche per chi pensa di non saper scrivere.',link:'#lettera',linkt:'Scrivi una lettera a te, per dopo'},
+  {nome:'Il colore',breve:'Quando le parole non bastano.',cosa:'Il colore diventa un linguaggio per esprimere ciò che è difficile dire, senza bisogno di “saper disegnare”.',come:'Laboratori esperienziali come “L’Appartenenza”, in cui si lavora con colori, forme e materiali.',perchi:'Per chi vuole esplorare le emozioni in modo diverso, attraverso le mani e lo sguardo.',link:'#laboratori',linkt:'Scopri i laboratori'},
+  {nome:'Costellazioni familiari',breve:'I legami che portiamo con noi.',cosa:'Laboratori esperienziali di gruppo dedicati ai legami familiari e al posto che ciascuno sente di occupare nella propria storia.',come:'Incontri di gruppo condotti da Giovanni Limonta e M. Gabriella Crisci.',perchi:'Per chi desidera guardare alla propria famiglia da una prospettiva nuova, in un contesto di gruppo.',link:'#laboratori',linkt:'Scopri i laboratori'}];
+ const L=(Array.isArray(C.voci)&&C.voci.length?C.voci:DEF).filter(v=>v&&v.nome);
+ const col=['#7a54b3','#c9774a','#5e6fae','#a0628a','#4f8a7a','#8d6bb5'];
+ box.innerHTML=L.map((v,i)=>'<details class="ap"><summary><span class="dot" style="background:'+col[i%col.length]+'">'+E(String(v.nome).trim().charAt(0))+'</span><div><h3>'+E(v.nome)+'</h3>'+(v.breve?'<p class="br">'+E(v.breve)+'</p>':'')+'</div><span class="pl" aria-hidden="true">+</span></summary><div class="bd">'+
+   (v.cosa?'<h4>Che cos’è</h4><p>'+E(v.cosa)+'</p>':'')+(v.come?'<h4>Come si lavora</h4><p>'+E(v.come)+'</p>':'')+(v.perchi?'<h4>A chi può servire</h4><p>'+E(v.perchi)+'</p>':'')+
+   (v.link&&/^#[a-z0-9-]+$/i.test(v.link)?'<a href="'+E(v.link)+'">'+E(v.linkt||'Scopri di più')+' →</a>':'')+'</div></details>').join('');
+ box.addEventListener('toggle',e=>{if(e.target.open&&window.gcHit)gcHit('approccio-'+(e.target.querySelector('h3')||{}).textContent,'Approccio',true)},true);
+}}
+
+/* ===== Domande anonime: modulo, risposte pubblicate e area riservata ===== */
+{const qa=document.getElementById('domande');if(qa){
+ const AP=SITE.approfondimenti||{},DQ=AP.domande||{},ST=SITE.sito||{},E=escH,$=id=>document.getElementById(id);
+ const URLS=String(ST.domande_url||'').trim().replace(/\/+$/,'');const ON=/^https:\/\//.test(URLS);
+ const rooms=(Array.isArray(AP.stanze)?AP.stanze:[]).map(r=>({id:String(r.id||'').trim(),nome:r.nome||''})).filter(r=>r.id);
+ let PREV=false;try{PREV=sessionStorage.getItem('st-prev')==='1'}catch(e){}
+ const RIS=(Array.isArray(DQ.risposte)?DQ.risposte:[]).filter(r=>r&&r.domanda&&(PREV||!r.bozza)).sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+ const md=t=>{const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML.split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')};
+ const fd=d=>{if(!d)return'';const x=new Date(d+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})};
+ const t0=Date.now();
+ qa.innerHTML='<p class="hand">'+E(DQ.etichetta||'senza nome, senza giudizio')+'</p><h2 class="st-h">'+E(DQ.titolo||'Le domande che non osi fare')+'</h2><p class="soft" style="max-width:36em">'+E(DQ.testo||'C’è una domanda che ti porti dentro e non sai a chi fare? Scrivila qui, in forma anonima. Caterina sceglierà alcune domande e risponderà in questa pagina, senza alcun riferimento a chi l’ha scritta.')+'</p>'+
+  (ON?'<form class="qa-form" id="qa-f" novalidate><label class="st-lab" for="qa-t" style="position:absolute;left:-9999px">La tua domanda</label><textarea id="qa-t" maxlength="1500" placeholder="Scrivi qui la tua domanda…" required></textarea>'+
+   (rooms.length?'<select id="qa-r" aria-label="Argomento (facoltativo)"><option value="">Argomento: non so</option>'+rooms.map(r=>'<option value="'+E(r.id)+'">'+E(r.nome)+'</option>').join('')+'</select>':'')+
+   '<input class="hp" id="qa-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="qa-note">Non chiediamo nome né email e non salviamo il tuo indirizzo IP. Evita di scrivere dati che possano farti riconoscere.</p>'+
+   '<p class="qa-sos">Questo spazio non è adatto alle emergenze: se stai male adesso o sei in pericolo, chiama il 112.</p><button class="btn" type="submit" id="qa-go">Invia la domanda</button><p class="qa-ok" id="qa-ok" aria-live="polite"></p></form>'
+   :'<p class="st-empty">Presto potrai scrivere qui le tue domande.</p>')+
+  (RIS.length?'<div class="qa-list">'+RIS.map(r=>'<details class="qa-item"><summary>'+E(r.domanda)+(r.bozza?' <span class="st-badge">bozza</span>':'')+'</summary><div class="st-body">'+md(r.risposta)+'</div><p class="m">'+E(['Risponde '+(r.autore||'Caterina Vitale'),fd(r.data)].filter(Boolean).join(' · '))+'</p></details>').join('')+'</div>':'');
+ const f=$('qa-f');if(f)f.addEventListener('submit',async e=>{e.preventDefault();const t=$('qa-t').value.trim(),ok=$('qa-ok'),b=$('qa-go');
+   if(t.length<5){ok.textContent='Scrivi qualche parola in più.';return}
+   if($('qa-hp').value||Date.now()-t0<3000){ok.textContent='La tua domanda è arrivata. Grazie per la fiducia.';f.reset();return}
+   b.disabled=true;ok.textContent='Invio in corso…';
+   try{const r=await fetch(URLS+'/domanda',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({testo:t,stanza:($('qa-r')||{}).value||''})});
+     if(!r.ok)throw 0;ok.textContent='La tua domanda è arrivata. Grazie per la fiducia: se Caterina sceglierà di rispondere, troverai la risposta qui.';f.reset();window.gcHit&&gcHit('domanda-anonima','Domanda anonima inviata',true)}
+   catch(x){ok.textContent='Non è stato possibile inviare la domanda. Riprova tra qualche minuto.'}b.disabled=false});
+ /* area riservata: #area-riservata (non è nel menu) */
+ const V=document.querySelector('[data-view="approfondimenti"]'),page=$('st-page'),main=$('st-main');
+ let KEY='';try{KEY=sessionStorage.getItem('adm-k')||''}catch(e){}
+ const api=(p,o={})=>fetch(URLS+p,{...o,headers:{...(o.headers||{}),'Authorization':'Bearer '+KEY}});
+ const showAdm=async()=>{main.hidden=true;page.hidden=false;scrollTo(0,0);
+   if(!ON){page.innerHTML='<div class="adm-box"><h1>Area riservata</h1><p class="st-empty">Il servizio delle domande non è ancora collegato: inserisci il suo indirizzo in Pages CMS → Impostazioni.</p></div>';return}
+   if(!KEY){page.innerHTML='<div class="adm-box"><h1>Area riservata</h1><p class="soft">Qui Caterina legge le domande anonime. Inserisci la chiave di accesso.</p><form class="adm-key" id="adm-f"><input id="adm-k" type="password" autocomplete="current-password" placeholder="Chiave di accesso" aria-label="Chiave di accesso"><button class="btn" type="submit">Entra</button></form><p class="qa-ok" id="adm-m"></p></div>';
+     $('adm-f').addEventListener('submit',e=>{e.preventDefault();KEY=$('adm-k').value.trim();try{sessionStorage.setItem('adm-k',KEY)}catch(x){}showAdm()});return}
+   page.innerHTML='<div class="adm-box"><h1>Le domande arrivate</h1><p class="soft" id="adm-c">Caricamento…</p><div id="adm-l"></div><p style="margin-top:24px"><button class="btn line" type="button" id="adm-out">Esci</button></p></div>';
+   $('adm-out').addEventListener('click',()=>{KEY='';try{sessionStorage.removeItem('adm-k')}catch(x){}showAdm()});
+   try{const r=await api('/domande');if(r.status===401){KEY='';try{sessionStorage.removeItem('adm-k')}catch(x){}$('adm-c').textContent='Chiave non valida.';setTimeout(showAdm,1200);return}
+     const d=await r.json(),L=d.domande||[],nm=id=>(rooms.find(x=>x.id===id)||{}).nome||'';
+     $('adm-c').textContent=L.length?L.filter(x=>!x.letta).length+' da leggere su '+L.length+'. Per pubblicare una risposta, copiala in Pages CMS → Approfondimenti → Domande anonime.':'Non ci sono ancora domande.';
+     $('adm-l').innerHTML=L.map(q=>'<div class="adm-row'+(q.letta?'':' new')+'" data-id="'+(+q.id)+'"><div class="m">'+E(new Date(q.creata).toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}))+(q.stanza?' · '+E(nm(q.stanza)||q.stanza):'')+'</div><p>'+E(q.testo)+'</p>'+(q.letta?'':'<button type="button" data-a="letta">Segna come letta</button>')+'<button type="button" data-a="copia">Copia</button><button type="button" data-a="elimina">Elimina</button></div>').join('');
+   }catch(x){$('adm-c').textContent='Non riesco a raggiungere il servizio delle domande.'}};
+ page.addEventListener('click',async e=>{const b=e.target.closest('.adm-row button');if(!b)return;const row=b.closest('.adm-row'),id=row.dataset.id;
+   if(b.dataset.a==='copia'){const t=row.querySelector('p').textContent;navigator.clipboard&&navigator.clipboard.writeText(t);b.textContent='Copiata';return}
+   if(b.dataset.a==='elimina'&&!confirm('Eliminare definitivamente questa domanda?'))return;
+   try{await api('/domande/'+id,{method:b.dataset.a==='elimina'?'DELETE':'POST'});if(b.dataset.a==='elimina')row.remove();else{row.classList.remove('new');b.remove()}}catch(x){}});
+ const chk=()=>{if(V.hidden)return;const h=decodeURIComponent((window.__h!=null?window.__h:location.hash).slice(1));if(h==='area-riservata')showAdm()};
+ addEventListener('hashchange',()=>setTimeout(chk,5));
+ if(new URLSearchParams(location.search).has('area-riservata')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{window.__h='#area-riservata';const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},60)}
 }}
 });
 </script>
