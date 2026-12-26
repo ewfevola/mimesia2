@@ -14,7 +14,7 @@ media:
     input: video
     output: video
     categories: [ video ]
-
+ 
 content:
   # ---------------- HOME ----------------
   - name: home
@@ -89,7 +89,7 @@ content:
               - { name: titolo, label: Titolo, type: string }
               - { name: testo, label: Testo, type: string }
               - { name: immagine, label: Immagine, type: image, options: { media: immagini } }
-
+ 
   # ---------------- CHI SONO ----------------
   - name: chisono
     label: "2 · Chi sono"
@@ -126,6 +126,25 @@ content:
               - { name: anno, label: "Anno (es. 2008 oppure 2010–2014)", type: string }
               - { name: titolo, label: "Titolo (es. Laurea in Psicologia)", type: string }
               - { name: dettaglio, label: "Dettaglio (università, scuola, città…)", type: string }
+      - name: approcci
+        label: "Come lavoro (gli approcci)"
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: Testo, type: text }
+          - name: voci
+            label: "Approcci (se vuoto, il sito mostra i testi di partenza)"
+            type: object
+            list: true
+            fields:
+              - { name: nome, label: "Nome (es. Gestalt)", type: string }
+              - { name: breve, label: "Frase breve", type: string }
+              - { name: cosa, label: "Che cos'è", type: text }
+              - { name: come, label: "Come si lavora", type: text }
+              - { name: perchi, label: "A chi può servire", type: text }
+              - { name: link, label: "Collegamento (es. #pratiche, #laboratori, #contatti, #lettera)", type: string }
+              - { name: linkt, label: "Testo del collegamento", type: string }
       - name: percorso
         label: Il percorso individuale
         type: object
@@ -141,7 +160,7 @@ content:
               - { name: titolo, label: Titolo, type: string }
               - { name: testo, label: Testo, type: text }
           - { name: pulsante, label: Pulsante, type: string }
-
+ 
   # ---------------- LABORATORI ----------------
   - name: laboratori
     label: "3 · Laboratori e incontri"
@@ -178,7 +197,7 @@ content:
           - { name: titolo, label: Titolo, type: string }
           - { name: testo, label: Testo, type: text }
           - { name: pulsante, label: Pulsante WhatsApp, type: string }
-
+ 
   - name: incontri
     label: "4 · Incontri (date)"
     type: file
@@ -196,7 +215,7 @@ content:
           - { name: tipo, label: "Tipo (es. Meditazione)", type: string }
           - { name: descrizione, label: Descrizione, type: text }
           - { name: iscrizione, label: Iscrizioni entro il, type: date }
-
+ 
   # ---------------- PRATICHE ----------------
   - name: pratiche
     label: "5 · Pratiche guidate"
@@ -253,7 +272,7 @@ content:
               - { name: titolo, label: "Frase grande", type: string }
               - { name: testo, label: "Frase piccola", type: text }
               - { name: parte, label: "Parte del corpo che si illumina", type: select, options: { values: [ tutto, testa, spalle, braccia, petto, pancia, bacino, gambe, piedi ] } }
-
+ 
   # ---------------- DIARIO ----------------
   - name: diario
     label: "6 · Diario"
@@ -287,7 +306,7 @@ content:
           - { name: testo, label: Testo, type: text }
           - { name: firma, label: "Firma (solo per le citazioni, es. il nome dell'autore)", type: string }
           - { name: immagine, label: "Immagine (facoltativa)", type: image, options: { media: immagini } }
-
+ 
   # ---------------- APPROFONDIMENTI ----------------
   - name: approfondimenti
     label: "6b · Approfondimenti (Le stanze, Dizionario, Letture)"
@@ -325,6 +344,23 @@ content:
           - { name: sommario, label: "Sommario (due righe in corsivo sotto il titolo)", type: text }
           - { name: testo, label: "Testo dell'articolo", type: rich-text, options: { format: markdown, media: immagini } }
           - { name: bozza, label: "Bozza (non visibile ai visitatori; si vede aggiungendo ?anteprima all'indirizzo)", type: boolean }
+      - name: domande
+        label: "Domande anonime (risposte pubblicate)"
+        type: object
+        fields:
+          - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
+          - { name: titolo, label: Titolo, type: string }
+          - { name: testo, label: "Testo introduttivo", type: text }
+          - name: risposte
+            label: "Risposte pubblicate (copia qui le domande scelte dall'area riservata)"
+            type: object
+            list: true
+            fields:
+              - { name: domanda, label: "Domanda (senza dettagli che possano far riconoscere chi l'ha scritta)", type: text }
+              - { name: risposta, label: Risposta, type: text }
+              - { name: autore, label: "Chi risponde (se vuoto: Caterina Vitale)", type: string }
+              - { name: data, label: Data, type: date }
+              - { name: bozza, label: "Bozza (non visibile ai visitatori)", type: boolean }
       - name: dizionario
         label: "Il dizionario delle cose che sentiamo"
         type: object
@@ -359,7 +395,7 @@ content:
               - { name: copertina, label: "Copertina (facoltativa)", type: image, options: { media: immagini } }
               - { name: link, label: "Link al libro (facoltativo)", type: string }
               - { name: bozza, label: "Bozza (non visibile ai visitatori)", type: boolean }
-
+ 
   # ---------------- STUDIO ----------------
   - name: studio
     label: "7 · Lo studio (foto)"
@@ -377,7 +413,7 @@ content:
         fields:
           - { name: immagine, label: Foto, type: image, options: { media: immagini } }
           - { name: descrizione, label: "Descrizione (per chi non vede la foto)", type: string }
-
+ 
   # ---------------- CONTATTI ----------------
   - name: contatti
     label: "8 · Contatti, orari e dati dello studio"
@@ -404,7 +440,7 @@ content:
       - { name: professione, label: "Riga nel footer (nome e professione)", type: string }
       - { name: albo, label: "Iscrizione all'Albo (es. Iscritta all'Ordine degli Psicologi della Regione Siciliana n. 1234)", type: string }
       - { name: piva, label: "Partita IVA", type: string }
-
+ 
   # ---------------- NOTE LEGALI ----------------
   - name: legale
     label: "9 · Privacy e Cookie"
@@ -426,7 +462,7 @@ content:
           - { name: titolo, label: Titolo, type: string }
           - { name: sottotitolo, label: Sottotitolo, type: string }
           - { name: testo, label: "Testo (titoletti con ## davanti, riga vuota tra i paragrafi)", type: text }
-
+ 
   # ---------------- IMPOSTAZIONI ----------------
   - name: sito
     label: "10 · Impostazioni (Google e statistiche)"
@@ -437,5 +473,7 @@ content:
       - { name: titolo, label: "Titolo della scheda del browser e su Google", type: string }
       - { name: descrizione, label: "Descrizione per Google (max 160 caratteri)", type: text }
       - { name: cielo_dinamico, label: "Colori e saluto che cambiano con l'ora del giorno a Cinisi (alba, giorno, tramonto, sera, notte)", type: boolean, default: true }
+      - { name: domande_url, label: "Domande anonime: indirizzo del servizio Cloudflare (es. https://mimesia-domande.NOME.workers.dev)", type: string }
       - { name: goatcounter, label: "Statistiche: codice GoatCounter (es. mimesia). Lascia vuoto per disattivarle", type: string }
       - { name: contatore_pubblico, label: "Mostra il numero di visite nel footer", type: boolean }
+ 
