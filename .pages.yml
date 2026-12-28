@@ -14,7 +14,7 @@ media:
     input: video
     output: video
     categories: [ video ]
-
+ 
 content:
   # ---------------- HOME ----------------
   - name: home
@@ -89,7 +89,7 @@ content:
               - { name: titolo, label: Titolo, type: string }
               - { name: testo, label: Testo, type: string }
               - { name: immagine, label: Immagine, type: image, options: { media: immagini } }
-
+ 
   # ---------------- CHI SONO ----------------
   - name: chisono
     label: "2 · Chi sono"
@@ -160,7 +160,7 @@ content:
               - { name: titolo, label: Titolo, type: string }
               - { name: testo, label: Testo, type: text }
           - { name: pulsante, label: Pulsante, type: string }
-
+ 
   # ---------------- LABORATORI ----------------
   - name: laboratori
     label: "3 · Laboratori e incontri"
@@ -197,7 +197,7 @@ content:
           - { name: titolo, label: Titolo, type: string }
           - { name: testo, label: Testo, type: text }
           - { name: pulsante, label: Pulsante WhatsApp, type: string }
-
+ 
   - name: incontri
     label: "4 · Incontri (date)"
     type: file
@@ -215,7 +215,7 @@ content:
           - { name: tipo, label: "Tipo (es. Meditazione)", type: string }
           - { name: descrizione, label: Descrizione, type: text }
           - { name: iscrizione, label: Iscrizioni entro il, type: date }
-
+ 
   # ---------------- PRATICHE ----------------
   - name: pratiche
     label: "5 · Pratiche guidate"
@@ -272,7 +272,7 @@ content:
               - { name: titolo, label: "Frase grande", type: string }
               - { name: testo, label: "Frase piccola", type: text }
               - { name: parte, label: "Parte del corpo che si illumina", type: select, options: { values: [ tutto, testa, spalle, braccia, petto, pancia, bacino, gambe, piedi ] } }
-
+ 
   # ---------------- DIARIO ----------------
   - name: diario
     label: "6 · Diario"
@@ -306,7 +306,7 @@ content:
           - { name: testo, label: Testo, type: text }
           - { name: firma, label: "Firma (solo per le citazioni, es. il nome dell'autore)", type: string }
           - { name: immagine, label: "Immagine (facoltativa)", type: image, options: { media: immagini } }
-
+ 
   # ---------------- APPROFONDIMENTI ----------------
   - name: approfondimenti
     label: "6b · Approfondimenti (Le stanze, Dizionario, Letture)"
@@ -395,25 +395,42 @@ content:
               - { name: copertina, label: "Copertina (facoltativa)", type: image, options: { media: immagini } }
               - { name: link, label: "Link al libro (facoltativo)", type: string }
               - { name: bozza, label: "Bozza (non visibile ai visitatori)", type: boolean }
-
+ 
   # ---------------- STUDIO ----------------
   - name: studio
-    label: "7 · Lo studio (foto)"
+    label: "7 · Galleria (lo studio, i laboratori e altre foto)"
     type: file
     path: data/studio.json
     format: json
     fields:
-      - { name: etichetta, label: "Scritta piccola in corsivo", type: string }
-      - { name: titolo, label: Titolo, type: string }
-      - { name: testo, label: Testo, type: text }
+      - { name: galleria_etichetta, label: "Galleria: scritta piccola in corsivo", type: string, default: "da vedere, prima di venire" }
+      - { name: galleria_titolo, label: "Galleria: titolo della pagina", type: string, default: "Galleria" }
+      - { name: galleria_testo, label: "Galleria: testo sotto il titolo", type: text }
+      - { name: etichetta, label: "Album dello studio: scritta piccola (non più usata)", type: string }
+      - { name: titolo, label: "Album dello studio: titolo", type: string, default: "Lo studio" }
+      - { name: testo, label: "Album dello studio: testo", type: text }
       - name: foto
-        label: Galleria
+        label: "Album dello studio: foto"
         type: object
         list: true
         fields:
           - { name: immagine, label: Foto, type: image, options: { media: immagini } }
           - { name: descrizione, label: "Descrizione (per chi non vede la foto)", type: string }
-
+      - name: album
+        label: "Altri album (es. I laboratori, Gli incontri, Le costellazioni)"
+        type: object
+        list: true
+        fields:
+          - { name: titolo, label: "Titolo dell'album", type: string }
+          - { name: testo, label: "Testo (facoltativo)", type: text }
+          - name: foto
+            label: Foto
+            type: object
+            list: true
+            fields:
+              - { name: immagine, label: Foto, type: image, options: { media: immagini } }
+              - { name: descrizione, label: "Didascalia", type: string }
+ 
   # ---------------- CONTATTI ----------------
   - name: contatti
     label: "8 · Contatti, orari e dati dello studio"
@@ -440,7 +457,7 @@ content:
       - { name: professione, label: "Riga nel footer (nome e professione)", type: string }
       - { name: albo, label: "Iscrizione all'Albo (es. Iscritta all'Ordine degli Psicologi della Regione Siciliana n. 1234)", type: string }
       - { name: piva, label: "Partita IVA", type: string }
-
+ 
   # ---------------- NOTE LEGALI ----------------
   - name: legale
     label: "9 · Privacy e Cookie"
@@ -462,7 +479,7 @@ content:
           - { name: titolo, label: Titolo, type: string }
           - { name: sottotitolo, label: Sottotitolo, type: string }
           - { name: testo, label: "Testo (titoletti con ## davanti, riga vuota tra i paragrafi)", type: text }
-
+ 
   # ---------------- IMPOSTAZIONI ----------------
   - name: sito
     label: "10 · Impostazioni (Google e statistiche)"
@@ -477,3 +494,4 @@ content:
       - { name: indirizzo_sito, label: "Indirizzo del sito per le anteprime di condivisione (lascia vuoto finché il sito è su GitHub; con un dominio tuo scrivi es. https://www.mimesia.it/)", type: string }
       - { name: goatcounter, label: "Statistiche: codice GoatCounter (es. mimesia). Lascia vuoto per disattivarle", type: string }
       - { name: contatore_pubblico, label: "Mostra il numero di visite nel footer", type: boolean }
+ 
