@@ -59,6 +59,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
  try{var q=new URLSearchParams(location.search).get('ora');if(/^(alba|giorno|tramonto|sera|notte)$/.test(q||''))ora=q}catch(e){}
  window.CIELO={ora:ora,sorge:s.sorge,tramonta:s.tramonta,now:now};document.documentElement.setAttribute('data-ora',ora);})();
 </script>
+<style id="menu-largo">@media(max-width:1180px) and (min-width:861px){header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}}</style>
 </head>
 <body>
 
@@ -69,8 +70,8 @@ header .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px)
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo img{width:36px;height:auto}
 .logo b{font:500 28px/1 "Fraunces",serif}
-nav{display:flex;gap:6px;margin-left:auto}
-nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 11px;border-radius:999px;white-space:nowrap}
 nav a[aria-current=page]{background:var(--lav)}
 nav a:hover{color:var(--candle)}
 #menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:transparent;padding:12px 10px;cursor:pointer;flex-direction:column;justify-content:space-between}
@@ -78,12 +79,12 @@ nav a:hover{color:var(--candle)}
 #menu[aria-expanded=true] i:nth-child(1){transform:translateY(10px) rotate(45deg)}
 #menu[aria-expanded=true] i:nth-child(2){opacity:0}
 #menu[aria-expanded=true] i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
-@media(max-width:860px){#menu{display:flex}nav{display:none;position:fixed;left:0;right:0;top:var(--hh,64px);bottom:0;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:var(--bg);padding:24px}nav.show{display:flex}nav a{font:500 34px/1.1 "Fraunces",serif;padding:10px 26px;white-space:nowrap}nav a[aria-current=page]{background:none;color:var(--candle)}body.lock{overflow:hidden}}
+@media(max-width:1180px){#menu{display:flex}nav{display:none;position:fixed;left:0;right:0;top:var(--hh,64px);bottom:0;flex-direction:column;justify-content:safe center;align-items:center;gap:4px;background:var(--bg);padding:24px;overflow-y:auto}nav.show{display:flex}nav a{font:500 clamp(24px,4.2vh,32px)/1.1 "Fraunces",serif;padding:7px 26px;white-space:nowrap}nav a[aria-current=page]{background:none;color:var(--candle)}body.lock{overflow:hidden}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="Studio MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>Studio MiMesia</b></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><i></i><i></i><i></i></button>
-  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#approfondimenti">Approfondimenti</a><a href="#domande">Domande</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#approfondimenti">Approfondimenti</a><a href="#domande">Domande</a><a href="#letture">Letture</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
 </div></header>
 
 <main>
@@ -210,6 +211,16 @@ e Psicoterapia</span></div>
     <textarea id="la-t" maxlength="220" rows="3" placeholder="Scrivilo qui, con parole tue…"></textarea>
     <p class="la-priv">Resta solo sul tuo schermo: non viene salvato né inviato.</p>
     <button class="btn" id="la-go" type="button" disabled>Lascia andare</button>
+  </div>
+  <div class="la-step la-sos" id="la-sos" hidden>
+    <p class="la-q">Quello che hai scritto sembra molto pesante.</p>
+    <p class="la-sos-t">Quello che senti merita di essere ascoltato da una persona, adesso. Se pensi di farti del male o sei in pericolo, chiama subito il <b>112</b>.</p>
+    <div class="la-btns">
+      <a class="btn" href="tel:112">Chiama il 112</a>
+      <a class="btn line" href="tel:0223272327">Telefono Amico · 02 2327 2327</a>
+    </div>
+    <p class="la-sos-n">Telefono Amico Italia: ascolto gratuito e anonimo, giorno e notte. Puoi anche scrivere su <a href="https://wa.me/393240117252" target="_blank" rel="noopener">WhatsApp Amico (324 011 7252)</a> oppure <a href="#contatti" data-la="contatti">contattare Caterina</a>.</p>
+    <button class="la-sos-c" type="button" id="la-sos-go">Voglio comunque fermarmi a respirare</button>
   </div>
   <div class="la-thought" id="la-th" aria-hidden="true"></div>
   <p class="la-ph" id="la-ph" aria-live="polite"></p>
@@ -434,7 +445,7 @@ ha un centro</div></div>
     <div class="st-latest" id="st-latest"></div>
     <a class="st-qa-link" href="#domande"><span class="hand">senza nome, senza giudizio</span><b>Le domande che non osi fare</b><span>Scrivi una domanda in forma anonima e leggi le risposte di Caterina →</span></a>
     <section class="st-dict" id="dizionario"></section>
-    <section class="st-books" id="letture"></section>
+    <a class="st-qa-link st-let-link" href="#letture"><span class="hand">da tenere sul comodino</span><b>Letture consigliate</b><span>Libri scelti da Caterina, divisi per argomento →</span></a>
   </div>
   <div id="st-page" hidden></div>
   <div id="st-anchors" hidden></div>
@@ -446,6 +457,13 @@ ha un centro</div></div>
 <div data-view="domande" hidden>
 <section class="band qa-page"><div class="wrap">
   <section class="st-qa" id="domande"></section>
+</div></section>
+</div>
+
+<!-- ============ LETTURE CONSIGLIATE ============ -->
+<div data-view="letture" hidden>
+<section class="band qa-page let-page"><div class="wrap">
+  <section class="st-books" id="letture"></section>
 </div></section>
 </div>
 
@@ -923,6 +941,10 @@ main,footer{transition:opacity .35s ease}
 .la-ph{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 9vh);z-index:2;margin:0 auto;width:min(600px,86vw);text-align:center;font:400 clamp(18px,2.6vw,22px)/1.45 Figtree,system-ui,sans-serif;color:rgba(239,233,243,.92);opacity:0;transition:opacity 1.6s ease}
 .la-ph.on{opacity:1}
 .la-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.la-sos-t{margin:0;font-size:18px;line-height:1.5;color:rgba(255,255,255,.92)}
+.la-sos-n{margin:0;font-size:15px;line-height:1.5;color:rgba(239,233,243,.8)}
+.la-sos-n a{color:#f0b48a}
+.la-sos-c{background:none;border:0;color:rgba(239,233,243,.7);text-decoration:underline;font:500 15px Figtree,sans-serif;cursor:pointer;margin-top:6px}
 .la-msg{margin:6px 0 0;font-size:18px;color:rgba(239,233,243,.9)}
 .la-msg a{color:#f0b48a}
 </style>
@@ -1112,7 +1134,9 @@ html[data-ora=notte] .ora-line::before,html[data-ora=sera] .ora-line::before{bac
 .st-qa-link b{font:400 clamp(26px,4vw,34px)/1.15 Fraunces,Georgia,serif}
 .st-qa-link span:last-child{color:rgba(239,233,243,.8)}
 .st-qa-link:hover{background:linear-gradient(160deg,rgba(122,84,179,.4),rgba(255,255,255,.06))}
-.qa-page .st-qa{margin-top:0}
+.qa-page .st-qa,.let-page .st-books{margin-top:0}
+.st-let-link{margin-top:18px}
+.let-page .st-books .st-h{font-size:clamp(34px,6vw,56px);line-height:1.08}
 .qa-page .st-qa .st-h{font-size:clamp(34px,6vw,56px);line-height:1.08}
 .st-qa{margin-top:70px;padding:clamp(26px,4vw,44px);border-radius:34px;background:linear-gradient(160deg,rgba(122,84,179,.28),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1)}
 .qa-form{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:640px}
@@ -1714,8 +1738,44 @@ sel('07:30');
  document.body.appendChild(ov);
  const L=(SITE.home&&SITE.home.lascia)||{},cv=document.getElementById('la-cv'),cx=cv.getContext('2d'),ta=document.getElementById('la-t'),go=document.getElementById('la-go'),
   th=document.getElementById('la-th'),ph=document.getElementById('la-ph'),wr=document.getElementById('la-write'),en=document.getElementById('la-end'),msg=document.getElementById('la-msg'),snd=document.getElementById('la-snd');
- const FR=(Array.isArray(L.frasi)&&L.frasi.map(f=>typeof f==='string'?f:(f&&f.frase)||'').filter(Boolean).length?L.frasi.map(f=>typeof f==='string'?f:(f&&f.frase)||'').filter(Boolean):
-  ['Inspira lentamente… e lascia che si allontani.','Non devi risolverlo adesso.','Guardalo da lontano: è un pensiero, non sei tu.','Ogni respiro lo rende un po\' più piccolo.','Lo spazio intorno a te si fa più grande.','Resta qui, con il tuo respiro.']);
+ const CMSF=(Array.isArray(L.frasi)?L.frasi:[]).map(f=>typeof f==='string'?f:(f&&f.frase)||'').map(x=>String(x).trim()).filter(Boolean);
+ const F_AP=['Inspira lentamente… e lascia che si allontani.','Guardalo andare, senza trattenerlo.','Respira. Adesso non c’è niente da fare.','Lascialo andare, un respiro alla volta.','Ecco: si sta già allontanando.'];
+ const F_MID=['Non devi risolverlo adesso.','Guardalo da lontano: è un pensiero, non sei tu.','Ogni respiro lo rende un po’ più piccolo.','Lo spazio intorno a te si fa più grande.','Potrai riprenderlo più tardi, se ti servirà.','I pensieri passano, come le nuvole.','Senti i piedi appoggiati a terra.','Lascia che le spalle si abbassino un poco.','Allunga l’espirazione, senza forzare.','Non serve capire tutto, adesso.','Va bene sentire quello che senti.','Sei più grande di questo pensiero.','Ammorbidisci la fronte e la mascella.','Il respiro va e viene, da solo.','Non serve spingerlo via: si allontana da sé.','Qualcosa in te sta già lasciando andare.','Puoi essere gentile con te, anche adesso.','Un pensiero alla volta, un respiro alla volta.','Ascolta un suono intorno a te.','Ogni espirazione porta via un pezzetto.','Non sei in ritardo su niente.','Il corpo sa come rilassarsi: lascialo fare.'];
+ const F_END=['Resta qui, con il tuo respiro.','Torna piano, quando vuoi.','Il pensiero è lontano. Tu sei qui.','Senti com’è lo spazio, adesso.'];
+ let FR=[],lastMid=[];
+ const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const one=a=>a[Math.floor(Math.random()*a.length)];
+ /* Interpretazione del pensiero: tutto avviene sul dispositivo, nulla viene inviato */
+ const norm=t=>' '+String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`]/g,' ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ')+' ';
+ const TEMI={
+  lavoro:[/ (lavor|capo |capa |collegh|uffici|client|scadenz|licenzi|stipend|carriera|riunion|turno|turni |aziend|colloquio di lavoro|cliente)/,['Il lavoro può aspettare il tempo di un respiro.','Non sei il tuo lavoro: sei molto di più.','Le scadenze esistono, ma questo momento è tuo.','Hai già fatto tanto. Puoi fermarti un attimo.','Domani ci penserai con occhi più riposati.','Lascia sulla scrivania quello che adesso non serve.']],
+  studio:[/ (esam|studi|universit|scuol|tesi |voto |voti |prof |profess|interrogaz|compit|laure|session|concors|bocciat|lezion)/,['Un esame misura una prova, non il tuo valore.','Hai già imparato più di quanto pensi.','La mente studia meglio quando può respirare.','Una pagina alla volta, un passo alla volta.','Qualunque risultato, tu resti tu.','Adesso puoi posare i libri, anche solo per un minuto.']],
+  relazione:[/ (fidanzat|ragazzo |ragazza |marit|moglie|partner|compagno |compagna |amor|innamor|lasciat|mi ha lasciat|tradit|tradiment|ex |relazion|litig|coppia|separaz|divorz|non mi rispond|ghost|gelos)/,['I legami importanti smuovono emozioni grandi: è normale.','Non devi decidere adesso cosa significa.','Il tuo valore non dipende da una risposta.','Puoi prenderti cura di te, mentre aspetti.','Lascia che le parole non dette si posino, per ora.','Anche tu meriti la gentilezza che dai agli altri.']],
+  famiglia:[/ (madre|mamma|padre|papa |genitor|figli|fratell|sorell|famigl|nonn|suocer|zio |zia |cugin)/,['Le famiglie portano amore e fatica, spesso insieme.','Puoi voler bene e sentirti in difficoltà, nello stesso momento.','Non tutto il peso della famiglia è tuo da portare.','Mettere un confine può essere un gesto d’amore, anche verso te.','Ognuno fa quello che può, anche tu.','Per un momento, puoi pensare solo a te.']],
+  solitudine:[/ (solo |sola |solitud|nessuno|isolat|esclus|abbandon|non ho amici|amic|non mi capisce|non mi cerca)/,['Anche adesso, non sei l’unica persona a sentirsi così.','Sentirsi soli è un bisogno di vicinanza, non un difetto.','Il tuo respiro ti fa compagnia, adesso.','C’è chi sarebbe felice di sentirti.','Puoi essere una buona compagnia per te.']],
+  ansia:[/ (ansi|paur|panic|preoccup|agitaz|agitat|terror|spavent|e se |tachicard|non respiro|mi manca il respiro|tremo|angosci)/,['L’ansia è un’onda: sale, e poi scende.','Adesso sei qui, al sicuro, in questo respiro.','Non tutto quello che temi accadrà.','Rallenta l’espirazione: il corpo capisce che può calmarsi.','Puoi sentire la paura senza obbedirle.','Appoggia i piedi a terra: sei qui.']],
+  futuro:[/ (futur|domani |decid|decision|scelt|sceglier|incert|cambiament|cambiare|non so cosa|non so se|non so come|trasfer|partire|dubbi)/,['Non serve vedere tutta la strada: basta il prossimo passo.','Va bene non sapere ancora.','Le risposte arrivano spesso quando smettiamo di inseguirle.','Il futuro si costruisce anche riposando.','Qualunque scelta farai, porterai con te quello che sai.','Per adesso, scegli solo di respirare.']],
+  rabbia:[/ (rabbi|arrabb|nervos|odio |odi |furios|ingiust|irrit|incazz|stufo|stufa|non sopporto|fastidi|urlat|urlare)/,['La rabbia dice che qualcosa per te è importante.','Puoi sentirla tutta, senza doverla agire.','Lascia che il calore scenda, respiro dopo respiro.','Apri le mani, rilassa la mascella.','Dopo, se vorrai, potrai dire quello che ti serve.','Ogni espirazione scioglie un po’ di tensione.']],
+  tristezza:[/ (trist|piang|lacrim|morto |morta |morte |mi manca|manca |mancanza|perso |persa |lutto|vuoto|dolore|soffr|giu |malinconi|nostalgi|addio)/,['Il dolore chiede spazio, non fretta.','Puoi lasciar scendere le lacrime, se arrivano.','Quello che ti manca racconta quanto è stato importante.','Non devi stare meglio subito.','La tristezza pesa meno quando non la si combatte.','Sii gentile con te, come lo saresti con una persona cara.']],
+  colpa:[/ (colpa|sbagli|errore|errori|vergogn|rimpiant|rimors|avrei dovuto|scusa|perdon|ho rovinato|ho deluso)/,['Hai fatto quello che sapevi fare, con quello che avevi.','Un errore è qualcosa che hai fatto, non quello che sei.','Puoi imparare senza punirti.','Meriti il perdono che daresti a un’altra persona.','Il passato è già successo: adesso puoi solo respirare.','Lascia andare il giudizio, tieni la lezione.']],
+  autostima:[/ (non sono abbastanza|non valgo|incapac|fallit|fallimento|inutil|brutt|giudic|insicur|non sono capace|non sono brav|delud|delus|mi odio|faccio schifo|sono un disastro)/,['Il tuo valore non si misura in risultati.','La voce che ti critica non dice tutta la verità.','Sei abbastanza, anche oggi.','Parlati come parleresti a qualcuno a cui vuoi bene.','A tutti capitano giorni in cui ci si sente piccoli.','Hai già attraversato altri momenti difficili.']],
+  stanchezza:[/ (stanc|esaust|sfinit|troppo |troppe |troppi |non ce la faccio|sovraccaric|non dormo|insonn|sonno|tutto io|non riesco|non ho tempo|di corsa)/,['Fermarsi è necessario, non è un lusso.','Non devi fare tutto oggi.','Lascia cadere quello che puoi rimandare.','Il corpo chiede riposo: ascoltalo.','Anche un minuto di pausa conta.','Puoi chiedere aiuto: non devi portare tutto.']],
+  salute:[/ (malatt|salute|medic|ospedal|analisi|diagnos|dolori|operazion|visita |sintom|terapia|cure |malato|malata)/,['Preoccuparsi per la salute è umano.','Adesso puoi solo respirare: il resto verrà.','Un passo alla volta, con chi può aiutarti.','Il tuo corpo merita gentilezza, anche adesso.','Non devi affrontare tutto in un solo pensiero.']],
+  soldi:[/ (sold|debit|mutuo|affitt|bollett|pagar|conto |conti |economic|spese|rata |rate |banca|stipendio)/,['I conti si affrontano un passo alla volta.','Il tuo valore non è nel tuo conto in banca.','Adesso non devi risolvere niente: solo respirare.','Domani potrai fare un piccolo passo concreto.','Puoi posare questo peso per un minuto.']]
+ };
+ const SOS=/ (suicid|uccidermi|ammazzarmi|farla finita|farmi del male|farmi male|togliermi la vita|non voglio piu vivere|voglio morire|vorrei morire|tagliarmi|non ha senso vivere|meglio se non ci fossi|sparire per sempre)/;
+ const temiDi=t=>{const n=norm(t);return Object.entries(TEMI).map(([k,[re]])=>{const m=n.match(new RegExp(re.source,'g'));return [k,m?m.length:0]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+ let SOSON=false;
+ const pickFR=txt=>{const n=Math.max(3,Math.min(12,Math.round(D/10000)-2));
+  const AP=CMSF.length>=3?[CMSF[0]]:F_AP,END=CMSF.length>=3?[CMSF[CMSF.length-1]]:F_END,GEN=CMSF.length>=5?CMSF.slice(1,-1):F_MID;
+  if(SOSON){FR=['Sei qui. Respira con calma.',...mix(['Questo dolore merita di essere ascoltato.','Non devi affrontarlo senza nessuno.','Anche questo momento può cambiare.','Chiedere aiuto è un gesto di forza.','Senti i piedi appoggiati a terra.','Il respiro va e viene, da solo.']).slice(0,n),'Quando vuoi, parla con qualcuno di cui ti fidi.'];return}
+  const T=temiDi(txt||''),fresh=a=>{const f=a.filter(x=>!lastMid.includes(x));return mix(f.length?f:a)};
+  let mid=[];
+  if(T.length){const t1=fresh(TEMI[T[0]][1]),k1=T[1]?Math.ceil(n*.5):Math.ceil(n*.75);mid=t1.slice(0,k1);
+    if(T[1])mid.push(...fresh(TEMI[T[1]][1]).filter(x=>!mid.includes(x)).slice(0,Math.max(1,n-k1-1)))}
+  const gen=fresh(GEN).filter(x=>!mid.includes(x));
+  const first=mid.shift();mid=mix(mid.concat(gen.slice(0,Math.max(0,n-mid.length-(first?1:0)))));if(first)mid.unshift(first);
+  mid=mid.slice(0,n);lastMid=mid;FR=[one(AP),...mid,one(END)]};
  const D=Math.max(20,Math.min(180,+L.durata||60))*1000,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const MU=String(L.musica||'audio/respiro.mp3').replace(/^\//,'');let au=null,musicOn=true;
  let W=0,H=0,DPR=1,raf=0,t0=0,phase='off',stars=[],speed=.00012,lastPh=-1;
@@ -1736,20 +1796,23 @@ sel('07:30');
    if(p>=1)finish()}};
  const music=on=>{if(on){if(!au){au=new Audio();au.loop=true;au.setAttribute('playsinline','');au.src=MU}au.muted=!musicOn;au.play().catch(()=>{})}else if(au){try{au.pause();au.removeAttribute('src');au.load()}catch(x){}au=null}};
  const open=()=>{size();stars=Array.from({length:Math.round(Math.min(320,W*H/3500))},mk);ov.hidden=false;document.body.classList.add('lock');phase='write';wr.hidden=false;en.hidden=true;msg.hidden=true;
-  th.textContent='';th.style.opacity=0;ph.textContent='';ph.classList.remove('on');ta.value='';go.disabled=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);setTimeout(()=>ta.focus(),250);
+  th.textContent='';th.style.opacity=0;ph.textContent='';ph.classList.remove('on');ta.value='';go.disabled=true;SOSON=false;document.getElementById('la-sos').hidden=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);setTimeout(()=>ta.focus(),250);
   window.gcHit&&gcHit('lascia-andare-apre','Lascia andare: aperto',true)};
- const start=()=>{const v=ta.value.trim();if(!v)return;ta.blur();th.textContent=v;ta.value='';wr.hidden=true;lastPh=-1;phase='go';t0=performance.now();music(true);
+ const start=()=>{const v=ta.value.trim();if(!v)return;ta.blur();if(!SOSON&&SOS.test(norm(v))){SOSON=true;wr.hidden=true;document.getElementById('la-sos').hidden=false;window.gcHit&&gcHit('lascia-andare-sos','Lascia andare: numeri di aiuto mostrati',true);return}
+  document.getElementById('la-sos').hidden=true;th.textContent=v;ta.value='';wr.hidden=true;lastPh=-1;pickFR(v);phase='go';t0=performance.now();music(true);
   window.gcHit&&gcHit('lascia-andare-avvia','Lascia andare: avviato',true)};
- function finish(){phase='end';th.style.opacity=0;th.textContent='';ph.classList.remove('on');setTimeout(()=>{if(phase==='end')en.hidden=false},900);setTimeout(()=>{if(phase==='end')music(false)},2500)}
+ function finish(){phase='end';th.style.opacity=0;th.textContent='';ph.classList.remove('on');setTimeout(()=>{if(phase==='end'){en.hidden=false;if(SOSON){msg.innerHTML='Se ne senti il bisogno, il Telefono Amico risponde giorno e notte allo <a href="tel:0223272327">02 2327 2327</a>. Se sei in pericolo, chiama il <a href="tel:112">112</a>.';msg.hidden=false}}},900);setTimeout(()=>{if(phase==='end')music(false)},2500)}
  const close=()=>{phase='off';cancelAnimationFrame(raf);music(false);th.textContent='';ta.value='';ov.hidden=true;document.body.classList.remove('lock')};
  document.getElementById('la-open').addEventListener('click',open);
  document.getElementById('la-close').addEventListener('click',close);
  ta.addEventListener('input',()=>{go.disabled=!ta.value.trim()});
  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();start()}});
  go.addEventListener('click',start);
+ document.getElementById('la-sos-go').addEventListener('click',()=>{ta.value=ta.value||' ';start()});
+ document.getElementById('la-sos').addEventListener('click',e=>{if(e.target.closest('[data-la=contatti]'))close()});
  snd.addEventListener('click',()=>{musicOn=!musicOn;snd.setAttribute('aria-pressed',musicOn);if(au)au.muted=!musicOn});
  en.addEventListener('click',e=>{const b=e.target.closest('[data-la]');if(!b)return;
-  if(b.dataset.la==='ancora'){window.gcHit&&gcHit('lascia-andare-ancora','Lascia andare: un altro',true);en.hidden=true;wr.hidden=false;phase='write';setTimeout(()=>ta.focus(),200)}
+  if(b.dataset.la==='ancora'){SOSON=false;msg.hidden=true;window.gcHit&&gcHit('lascia-andare-ancora','Lascia andare: un altro',true);en.hidden=true;wr.hidden=false;phase='write';setTimeout(()=>ta.focus(),200)}
   else{window.gcHit&&gcHit('lascia-andare-leggero','Lascia andare: più leggero',true);msg.innerHTML='Porta con te questo spazio. Se vuoi, <a href="#pratiche">continua con una pratica di respiro</a>.';msg.hidden=false}});
  msg.addEventListener('click',e=>{if(e.target.closest('a'))close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
@@ -1886,12 +1949,13 @@ try{const ST=SITE.sito||{},C=window.CIELO,el=document.getElementById('ora-line')
  if(WORDS.length){const w=WORDS[0];dict.innerHTML='<p class="hand">una parola alla settimana</p><h2 class="st-h">'+E(DIC.titolo||'Il dizionario delle cose che sentiamo')+'</h2><p class="soft">'+E(DIC.testo||'')+'</p><a class="st-word" href="#parola-'+w.s+'">'+E(w.parola)+'</a><p class="st-def">'+E(w.breve||'')+badge(w)+'</p><a class="btn line" href="#parola-'+w.s+'">Leggi la parola</a>'+(WORDS.length>1?'<div class="st-az">'+WORDS.slice().sort((a,b)=>a.parola.localeCompare(b.parola,'it')).map(x=>'<a href="#parola-'+x.s+'">'+E(x.parola)+'</a>').join('')+'</div>':'')}
  else dict.innerHTML='<p class="hand">una parola alla settimana</p><h2 class="st-h">'+E(DIC.titolo||'Il dizionario delle cose che sentiamo')+'</h2><p class="st-empty">La prima parola arriva presto.</p>';
  const books=$('letture');
+ document.querySelectorAll('.st-let-link b').forEach(b=>{if(LET.titolo)b.textContent=LET.titolo});
  const shelf=arg=>BOOKS.filter(b=>!arg||b.argomento===arg).map((b,i)=>{const hue=[[122,84,179],[224,125,74],[94,111,174],[160,98,138]][i%4];const c=b.copertina?'<div class="st-cover has-img"><img src="'+E(IMG(b.copertina))+'" alt="Copertina di '+E(b.titolo)+'" loading="lazy"></div>':'<div class="st-cover" style="background:linear-gradient(160deg,rgb('+hue+'),rgba('+hue+',.6))"><b>'+E(b.titolo)+'</b><i>'+E(b.autore||'')+'</i></div>';
    return '<div class="st-book">'+c+'<p class="t">'+E(b.titolo)+badge(b)+'</p><p class="a">'+E(b.autore||'')+(b.argomento?' · '+E(b.argomento):'')+'</p>'+(b.perche?'<p class="p">'+E(b.perche)+'</p>':'')+(b.link&&/^https?:/i.test(b.link)?'<a class="go" href="'+E(b.link)+'" target="_blank" rel="noopener">Scopri il libro</a>':'')+'</div>'}).join('');
  if(BOOKS.length){const args=[...new Set(BOOKS.map(b=>b.argomento).filter(Boolean))];
    books.innerHTML='<p class="hand">da tenere sul comodino</p><h2 class="st-h">'+E(LET.titolo||'Letture consigliate')+'</h2><p class="soft">'+E(LET.testo||'')+'</p>'+(args.length>1?'<div class="st-chips" role="group" aria-label="Argomenti"><button type="button" aria-pressed="true" data-a="">Tutti</button>'+args.map(a=>'<button type="button" aria-pressed="false" data-a="'+E(a)+'">'+E(a)+'</button>').join('')+'</div>':'')+'<div class="st-shelf" id="st-shelf">'+shelf('')+'</div>';
    books.addEventListener('click',e=>{const b=e.target.closest('.st-chips button');if(!b)return;books.querySelectorAll('.st-chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('st-shelf').innerHTML=shelf(b.dataset.a)})}
- else books.hidden=true;
+ else books.innerHTML='<p class="hand">da tenere sul comodino</p><h2 class="st-h">'+E(LET.titolo||'Letture consigliate')+'</h2><p class="soft">'+E(LET.testo||'Libri da tenere sul comodino, divisi per argomento.')+'</p><p class="st-empty">I primi libri consigliati arrivano presto.</p>';
  /* pagine interne */
  const page=$('st-page'),main=$('st-main');
  const share=(title,q)=>{const u=location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'?'+q;if(navigator.share)navigator.share({title:title+' · Studio MiMesia',url:u}).catch(()=>{});else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(()=>{const t=$('toast');t.textContent='Link copiato';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)});else prompt('Copia il link',u)};
