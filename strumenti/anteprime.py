@@ -436,7 +436,7 @@ def build():
         name = 'pagina-' + sid
         card(os.path.join(ROOT, 'img/condividi', name + '.jpg'), label, title, plain(text, 120), pal='sezione', photo=img_of(ph))
         page(name, title + ' · Studio MiMesia', plain(text, 200) or 'Studio MiMesia, psicologia e psicoterapia a Cinisi.',
-             'img/condividi/' + name + '.jpg', '../?vai=' + sid)
+             'img/condividi/' + name + '.jpg', '../' if sid == 'home' else '../?vai=' + sid)
         made.append(name)
 
     return made

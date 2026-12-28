@@ -2,7 +2,7 @@
 <html lang="it" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script id="base-sito">/* indirizzo della cartella del sito: resta fisso anche quando la barra mostra p/....html */(function(){var B=location.href.split(/[?#]/)[0].replace(/[^/]*$/,"");window.__BASE=B;window.__BP=new URL(B).pathname;var b=document.createElement("base");b.href=B;document.head.appendChild(b);var R=document.documentElement,Q=new URLSearchParams(location.search);window.__arrDone=function(){if(!R.classList.contains("arr"))return;R.classList.add("arr-off");setTimeout(function(){R.classList.remove("arr","arr-off")},380)};if(["lascia","lettera","leggi","parola","stanza","pratica","vai"].some(function(k){return Q.has(k)})&&!Q.has("da")&&!Q.has("m")){R.classList.add("arr");window.__ARR={lascia:Q.has("lascia"),lettera:Q.has("lettera"),art:Q.has("leggi")||Q.has("parola")||Q.has("stanza"),pratica:Q.has("pratica")};setTimeout(window.__arrDone,3000)}})();</script>
+<script id="base-sito">/* indirizzo della cartella del sito: resta fisso anche quando la barra mostra p/....html */(function(){var B=location.href.split(/[?#]/)[0].replace(/[^/]*$/,"");window.__BASE=B;window.__BP=new URL(B).pathname;var b=document.createElement("base");b.href=B;document.head.appendChild(b);var R=document.documentElement,Q=new URLSearchParams(location.search);window.__arrDone=function(){if(!R.classList.contains("arr"))return;R.classList.add("arr-off");setTimeout(function(){R.classList.remove("arr","arr-off")},380)};if(["lascia","lettera","leggi","parola","stanza","pratica","vai"].some(function(k){return Q.has(k)})&&!Q.has("da")&&!Q.has("m")){R.classList.add("arr");window.__ARR={lascia:Q.has("lascia"),lettera:Q.has("lettera"),art:Q.has("leggi")||Q.has("parola")||Q.has("stanza"),pratica:Q.has("pratica"),vai:Q.has("vai")};setTimeout(window.__arrDone,2000)}})();</script>
 <style id="arrivo-css">html.arr:not(.arr-off) body{visibility:hidden}html.arr{background:var(--bg,#1a1424)}html.arr::before{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--bg,#1a1424);transition:opacity .35s ease;pointer-events:none}html.arr-off::before{opacity:0}</style>
 
 <meta name="theme-color" content="#1a1424">
@@ -1405,7 +1405,7 @@ const route=()=>{
   if(el&&el.id!==v.dataset.view&&el!==v.firstElementChild)el.scrollIntoView();else window.scrollTo(0,0);
   if(v.dataset.view==='laboratori'){place();labSound()}
   /* l'indirizzo in alto segue la pagina: chi lo copia e lo manda porta lì, con l'anteprima se esiste */
-  if(window.__ARR){const A=window.__ARR;if(id!=='home'&&!A.lascia&&!A.lettera&&!A.pratica&&(!A.art||/^(articolo|parola|stanza)-/.test(id)))window.__arrDone()}
+  if(window.__ARR){const A=window.__ARR;if((id!=='home'||A.vai)&&!A.lascia&&!A.lettera&&!A.pratica&&(!A.art||/^(articolo|parola|stanza)-/.test(id)))window.__arrDone()}
   window.__last={id,v:v.dataset.view,el:!!el};if(!(window.__r0===undefined&&id==='home'))syncURL();
   window.__r0=1;
 };
@@ -1800,7 +1800,7 @@ if(location.hash){try{history.replaceState(null,'',window.__BP+location.search)}
 scrollTo(0,0);
 {const q=new URLSearchParams(location.search).get('pratica');if(q){window.__h='#pratiche';try{history.replaceState(null,'',window.__BP)}catch(e){}}}
 {const Qa=new URLSearchParams(location.search);if(!Qa.get('vai')&&(Qa.get('leggi')||Qa.get('parola')||Qa.get('stanza')))window.__h='#approfondimenti'}
-{const v=new URLSearchParams(location.search).get('vai');if(v&&/^[a-z-]+$/.test(v)&&document.getElementById(v)){window.__h='#'+v;try{history.replaceState(null,'',window.__BP)}catch(e){}}}
+{const v=new URLSearchParams(location.search).get('vai');if(v==='home'){try{history.replaceState(null,'',window.__BP)}catch(e){}}else if(v&&/^[a-z-]+$/.test(v)&&document.getElementById(v)){window.__h='#'+v;try{history.replaceState(null,'',window.__BP)}catch(e){}}}
 addEventListener('hashchange',e=>{if(!e.__v)window.__h=null});
 addEventListener('hashchange',route);route();
  const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
