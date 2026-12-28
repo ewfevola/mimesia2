@@ -55,11 +55,98 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   w=Math.acos((Math.sin(-0.83*rad)-Math.sin(LAT*rad)*Math.sin(dec))/(Math.cos(LAT*rad)*Math.cos(dec)))/rad,t=function(x){return new Date((x-2440587.5)*864e5)};
   return {sorge:t(Jt-w/360),tramonta:t(Jt+w/360)}}
  var now=new Date(),s=sun(now),m=6e4,r=s.sorge.getTime(),st=s.tramonta.getTime(),T=now.getTime(),ora;
- if(T>=r-50*m&&T<r+70*m)ora='alba';else if(T>=r+70*m&&T<st-80*m)ora='giorno';else if(T>=st-80*m&&T<st+40*m)ora='tramonto';else if(T>=st+40*m&&T<st+200*m)ora='sera';else ora='notte';
- try{var q=new URLSearchParams(location.search).get('ora');if(/^(alba|giorno|tramonto|sera|notte)$/.test(q||''))ora=q}catch(e){}
- window.CIELO={ora:ora,sorge:s.sorge,tramonta:s.tramonta,now:now};document.documentElement.setAttribute('data-ora',ora);})();
+ var noon=(r+st)/2;if(T>=r-50*m&&T<r+70*m)ora='alba';else if(T>=r+70*m&&T<noon)ora='mattino';else if(T>=noon&&T<st-80*m)ora='giorno';else if(T>=st-80*m&&T<st+40*m)ora='tramonto';else if(T>=st+40*m&&T<st+200*m)ora='sera';else ora='notte';
+ try{var q=new URLSearchParams(location.search).get('ora');if(/^(alba|mattino|giorno|tramonto|sera|notte)$/.test(q||''))ora=q}catch(e){}
+ window.CIELO={ora:ora,sorge:s.sorge,tramonta:s.tramonta,now:now};document.documentElement.setAttribute('data-ora',ora);if(/^(alba|mattino|giorno)$/.test(ora))document.documentElement.classList.add('chiaro');
+ var TC={alba:'#fbeff0',mattino:'#f6f3fb',giorno:'#fdf4ec',tramonto:'#3a1f33',sera:'#1d1b3a',notte:'#0e0f1f'};if(TC[ora]){var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',TC[ora])}})();
 </script>
 <style id="menu-largo">@media(max-width:1180px) and (min-width:861px){header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}}</style>
+<style id="chiaro-auto">
+/* versione chiara (alba, mattino, giorno): generata da tools/chiaro.py */
+html.chiaro[data-theme]{color-scheme:light!important}
+html.chiaro{background:#fbf9fa}
+html.chiaro .chips button[aria-pressed=true]{color:#2e2338}html.chiaro #percorso{color:#372890}html.chiaro #percorso .soft{color:#552c8b}html.chiaro .steps span{color:#935a25}html.chiaro .steps h3{color:#2e2338}html.chiaro .steps p{color:#552c8b}html.chiaro .node[aria-pressed=true]{color:#2e2338}html.chiaro .mus button[aria-pressed=true]{color:#2e2338}html.chiaro #studio{color:#2e2338}html.chiaro .pr svg{background:linear-gradient(160deg,#f9f7fc,#f1ebf9)}html.chiaro footer{color:#552c8b}html.chiaro footer b{color:#2e2338}html.chiaro .todo{color:#935325}html.chiaro #studio{background:#f5f9f6!important}html.chiaro .node{color:#2e2338!important}html.chiaro .fbar{border-top:1px solid rgba(46,35,56,0.204)}html.chiaro .fbar a{color:#2e2338}@media(max-width:860px){html.chiaro header.solid{background:rgba(255,255,255,0.85)!important;border-bottom-color:rgba(46,35,56,0.124)!important}html.chiaro header .logo b,html.chiaro header .logo{color:#2e2338}html.chiaro nav.show{background:#e8e2f2!important}}@media(max-width:860px){html.chiaro header{background:#e8e2f2!important;border-bottom:1px solid rgba(46,35,56,0.124)!important}html.chiaro header.hide,html.chiaro header.solid{background:#e8e2f2!important}}html.chiaro .chips button[aria-pressed=true]{background:#fbf9fc!important;color:#2e2338!important}html.chiaro .prsh{background:rgba(255,255,255,0.85);border:1px solid rgba(46,35,56,0.34);color:#2e2338}html.chiaro .prsh:hover{background:rgba(255,255,255,0.85)}html.chiaro #cerca{background:linear-gradient(180deg,#ede9f5 0%,#efecf5 100%)}html.chiaro #cerca .chips button{background:rgba(255,255,255,0.68);border-color:rgba(46,35,56,0.236)}html.chiaro #cerca .answer{background:rgba(255,255,255,0.72)!important}html.chiaro #chi-sono{background:linear-gradient(180deg,#ede8f4 0%,#eeeaf5 100%)}html.chiaro #chi-sono .tags span{background:rgba(255,255,255,0.88)}html.chiaro #storia{background:#efecf5}html.chiaro #formazione{background:#eeeaf5}html.chiaro #storia .wait,html.chiaro #formazione .wait{background:rgba(255,255,255,0.63)}html.chiaro #percorso{background:#f2f0f8}html.chiaro #laboratori{background:linear-gradient(180deg,#efebf5 0%,#f0edf6 100%)}html.chiaro #laboratori .panel{background:rgba(255,255,255,0.72)}html.chiaro .il-terra{background:radial-gradient(ellipse 70% 80% at 50% -10%,rgba(255,214,170,.22),rgba(255,214,170,0) 70%),linear-gradient(180deg,#eff6f1 0%,#f2f7f4 100%)!important}html.chiaro .il-terra cite{color:#935d25!important}html.chiaro #incontri{background:#eeeaf5}html.chiaro #pratiche{background:linear-gradient(180deg,#efecf5 0%,#f1eef6 100%)}html.chiaro #pratiche .pr{background:rgba(255,255,255,0.72)}html.chiaro .social a{border:1.5px solid rgba(46,35,56,0.284);color:#2e2338;background:rgba(255,255,255,0.64)}html.chiaro .social a:hover{background:rgba(255,255,255,0.9);border-color:rgba(46,35,56,0.46)}html.chiaro .visite{background:rgba(255,255,255,0.8)}html.chiaro #lascia{background:radial-gradient(ellipse 80% 90% at 85% 40%,rgba(249,247,252,0.45),transparent 60%),radial-gradient(ellipse 50% 60% at 95% 90%,rgba(224,125,74,.18),transparent 70%),linear-gradient(180deg,#e7e2f3,#eae5f4)}html.chiaro .la-sky{background:radial-gradient(circle at 50% 50%,rgba(255,236,214,.18),rgba(249,247,252,0.25) 35%,rgba(255,255,255,0.35) 70%)}html.chiaro .la-sky b{color:#2e2338}html.chiaro #lettera{background:radial-gradient(ellipse 70% 80% at 80% 50%,rgba(224,125,74,.16),transparent 65%),linear-gradient(180deg,#f0e6ec,#eae5f4)}html.chiaro #approfondimenti{background:linear-gradient(180deg,#e9e3f3 0%,#eae5f4 60%,#e9e4f3 100%)}html.chiaro .st-room{color:#2e2338}html.chiaro .st-room.r0{background:linear-gradient(180deg,#fbf9fd 0%,#f6f3fa 55%,#f0ecf8 100%)}html.chiaro .st-room.r1{background:linear-gradient(180deg,#e39a6e 0%,#fdfafa 55%,#f8f0f5 100%)}html.chiaro .st-room.r2{background:linear-gradient(180deg,#f7f8fc 0%,#f1f2f9 55%,#eaebf7 100%)}html.chiaro .st-room p{color:rgba(46,35,56,0.898)}html.chiaro .st-room .n{color:rgba(46,35,56,0.765)}html.chiaro .st-art{background:rgba(255,255,255,0.64);border:1px solid rgba(46,35,56,0.124)}html.chiaro .st-art:hover{background:rgba(255,255,255,0.8)}html.chiaro .st-art .k{color:#935225}html.chiaro .st-art h3{color:#2e2338}html.chiaro .st-art .m{color:rgba(98,61,123,0.65)}html.chiaro .st-dict{background:radial-gradient(ellipse 70% 90% at 90% 10%,rgba(224,125,74,.22),transparent 60%),rgba(255,255,255,0.6);border:1px solid rgba(46,35,56,0.124)}html.chiaro .st-word{color:#2e2338}html.chiaro .st-word:hover{color:#935b25}html.chiaro .st-def{color:#935825}html.chiaro .st-az a{border:1px solid rgba(46,35,56,0.236);color:#2e2338}html.chiaro .st-az a:hover{background:rgba(255,255,255,0.8)}html.chiaro .st-chips button{border:1.5px solid rgba(46,35,56,0.236);color:#2e2338}html.chiaro .st-chips button[aria-pressed=true]{background:#fbf9fc}html.chiaro .st-cover{color:#2e2338}html.chiaro .st-book .t{color:#2e2338}html.chiaro .st-book .p{color:rgba(98,61,123,0.85)}html.chiaro .st-book a.go{color:#935225}html.chiaro .st-back{color:#935225}html.chiaro .st-read .k{color:#935225}html.chiaro .st-read .m{color:rgba(98,61,123,0.7)}html.chiaro .st-read .sum{color:#935825}html.chiaro .st-body{color:rgba(98,61,123,0.94)}html.chiaro .st-body h2{color:#2e2338}html.chiaro .st-body h3{color:#2e2338}html.chiaro .st-body blockquote{color:#2e2338}html.chiaro .st-body a{color:#935225}html.chiaro .st-end{border-top:1px solid rgba(46,35,56,0.156)}html.chiaro .st-temi span{background:rgba(255,255,255,0.68);color:rgba(98,61,123,0.9)}html.chiaro .st-roomhead{color:#2e2338}html.chiaro #approcci{background:linear-gradient(180deg,#ede9f5,#efecf5)}html.chiaro .ap{background:rgba(255,255,255,0.68);border:1px solid rgba(46,35,56,0.14)}html.chiaro .ap .dot{color:#2e2338}html.chiaro .ap h3{color:#2e2338}html.chiaro .ap .pl{border:1px solid rgba(46,35,56,0.3);color:#2e2338}html.chiaro .ap .bd{color:rgba(98,61,123,0.92)}html.chiaro .ap .bd h4{color:#935225}html.chiaro .ap .bd a{color:#935b25}html.chiaro .st-qa-link{background:linear-gradient(160deg,rgba(249,247,252,0.28),rgba(255,255,255,0.56));border:1px solid rgba(46,35,56,0.14);color:#2e2338}html.chiaro .st-qa-link span:last-child{color:rgba(98,61,123,0.8)}html.chiaro .st-qa-link:hover{background:linear-gradient(160deg,rgba(249,247,252,0.4),rgba(255,255,255,0.64))}html.chiaro .st-qa{background:linear-gradient(160deg,rgba(249,247,252,0.28),rgba(255,255,255,0.56));border:1px solid rgba(46,35,56,0.14)}html.chiaro .qa-form textarea{border:1.5px solid rgba(46,35,56,0.284);background:rgba(255,255,255,0.7);color:#2e2338}html.chiaro .qa-form select{border:1.5px solid rgba(46,35,56,0.284);background:rgba(255,255,255,0.7);color:#2e2338}html.chiaro .qa-note{color:rgba(98,61,123,0.75)}html.chiaro .qa-sos{color:#935825}html.chiaro .qa-ok{color:#935825}html.chiaro .qa-item{background:rgba(255,255,255,0.65);border:1px solid rgba(46,35,56,0.124)}html.chiaro .qa-item summary{color:#2e2338}html.chiaro .qa-item summary::before{color:#935225}html.chiaro .qa-item .m{color:rgba(98,61,123,0.6)}html.chiaro .adm-row{background:rgba(255,255,255,0.68)}html.chiaro .adm-row p{color:#2e2338}html.chiaro .adm-row .m{color:rgba(98,61,123,0.65)}html.chiaro .adm-row button{border:1px solid rgba(46,35,56,0.3);color:#2e2338}html.chiaro .adm-tabs button{border:1px solid rgba(46,35,56,0.284);color:#2e2338}html.chiaro .adm-row .pub{color:#368249}html.chiaro .adm-ans label{color:rgba(98,61,123,0.85)}html.chiaro .adm-ans label span{color:rgba(98,61,123,0.6)}html.chiaro .adm-ans textarea{border:1.5px solid rgba(46,35,56,0.236);background:rgba(255,255,255,0.75);color:#2e2338}html.chiaro .adm-row .a-m{color:#935825}html.chiaro .adm-key input{border:1.5px solid rgba(46,35,56,0.3);background:rgba(255,255,255,0.7);color:#2e2338}
+/* ritocchi a mano della versione chiara */
+html.chiaro body{color:var(--ink)}
+html.chiaro #menu i{background:#2e2338!important}
+
+</style>
+<style id="cielo-sezioni">
+/* il colore di tutto il sito cambia con il cielo di Cinisi: chiaro e pastello di giorno, scuro di sera */
+html[data-ora=alba][data-theme]{background:#fbeff0;--bg:#fbeff0;--lav:#f9e2e2;--indigo:#ecd0e4;--line:rgba(46,35,56,.12)}
+html[data-ora=alba][data-theme] body{background:#fbeff0}
+html[data-ora=alba][data-theme] #cerca,html[data-ora=alba][data-theme] #laboratori,html[data-ora=alba][data-theme] #pratiche{background:linear-gradient(180deg,#f9e2e2 0%,#f5d9e3 100%)}
+html[data-ora=alba][data-theme] #chi-sono,html[data-ora=alba][data-theme] #approcci{background:linear-gradient(180deg,#fbeff0 0%,#f9e2e2 100%)}
+html[data-ora=alba][data-theme] #storia{background:#f5d9e3}
+html[data-ora=alba][data-theme] #formazione,html[data-ora=alba][data-theme] #incontri{background:#f9e2e2}
+html[data-ora=alba][data-theme] #percorso{background:#ecd0e4}
+html[data-ora=alba][data-theme] #scopri{background:#f9e2e2}
+html[data-ora=alba][data-theme] #diario{background:linear-gradient(180deg,#fbeff0,#f9e2e2)}
+html[data-ora=alba][data-theme] #approfondimenti{background:linear-gradient(180deg,#fcf3f3 0%,#f8e6ea 60%,#fbeff0 100%)}
+html[data-ora=alba][data-theme] footer{background:#f1dce6}
+html[data-ora=alba][data-theme] header{background:#fbeff0!important}
+html[data-ora=mattino][data-theme]{background:#f6f3fb;--bg:#f6f3fb;--lav:#ece6f8;--indigo:#ddd3f3;--line:rgba(46,35,56,.12)}
+html[data-ora=mattino][data-theme] body{background:#f6f3fb}
+html[data-ora=mattino][data-theme] #cerca,html[data-ora=mattino][data-theme] #laboratori,html[data-ora=mattino][data-theme] #pratiche{background:linear-gradient(180deg,#ece6f8 0%,#e4ebf8 100%)}
+html[data-ora=mattino][data-theme] #chi-sono,html[data-ora=mattino][data-theme] #approcci{background:linear-gradient(180deg,#f6f3fb 0%,#ece6f8 100%)}
+html[data-ora=mattino][data-theme] #storia{background:#e4ebf8}
+html[data-ora=mattino][data-theme] #formazione,html[data-ora=mattino][data-theme] #incontri{background:#ece6f8}
+html[data-ora=mattino][data-theme] #percorso{background:#ddd3f3}
+html[data-ora=mattino][data-theme] #scopri{background:#ece6f8}
+html[data-ora=mattino][data-theme] #diario{background:linear-gradient(180deg,#f6f3fb,#ece6f8)}
+html[data-ora=mattino][data-theme] #approfondimenti{background:linear-gradient(180deg,#f8f6fc 0%,#ede8f8 60%,#f6f3fb 100%)}
+html[data-ora=mattino][data-theme] footer{background:#e7e1f5}
+html[data-ora=mattino][data-theme] header{background:#f6f3fb!important}
+html[data-ora=giorno][data-theme]{background:#fdf4ec;--bg:#fdf4ec;--lav:#fde4d0;--indigo:#dcc7f0;--line:rgba(46,35,56,.12)}
+html[data-ora=giorno][data-theme] body{background:#fdf4ec}
+html[data-ora=giorno][data-theme] #cerca,html[data-ora=giorno][data-theme] #laboratori,html[data-ora=giorno][data-theme] #pratiche{background:linear-gradient(180deg,#fde4d0 0%,#ecdcf6 100%)}
+html[data-ora=giorno][data-theme] #chi-sono,html[data-ora=giorno][data-theme] #approcci{background:linear-gradient(180deg,#fdf4ec 0%,#fde4d0 100%)}
+html[data-ora=giorno][data-theme] #storia{background:#ecdcf6}
+html[data-ora=giorno][data-theme] #formazione,html[data-ora=giorno][data-theme] #incontri{background:#fde4d0}
+html[data-ora=giorno][data-theme] #percorso{background:#dcc7f0}
+html[data-ora=giorno][data-theme] #scopri{background:#fde4d0}
+html[data-ora=giorno][data-theme] #diario{background:linear-gradient(180deg,#fdf4ec,#fde4d0)}
+html[data-ora=giorno][data-theme] #approfondimenti{background:linear-gradient(180deg,#fef7f1 0%,#f3e6f6 60%,#fdf4ec 100%)}
+html[data-ora=giorno][data-theme] footer{background:#e9d8f4}
+html[data-ora=giorno][data-theme] header{background:#fdf4ec!important}
+html[data-ora=tramonto][data-theme]{background:#3a1f33;--bg:#3a1f33;--lav:#5e2d47;--indigo:#934a48;--line:rgba(255,255,255,.12)}
+html[data-ora=tramonto][data-theme] body{background:#3a1f33}
+html[data-ora=tramonto][data-theme] #cerca,html[data-ora=tramonto][data-theme] #laboratori,html[data-ora=tramonto][data-theme] #pratiche{background:linear-gradient(180deg,#5e2d47 0%,#7c3a4f 100%)}
+html[data-ora=tramonto][data-theme] #chi-sono,html[data-ora=tramonto][data-theme] #approcci{background:linear-gradient(180deg,#3a1f33 0%,#5e2d47 100%)}
+html[data-ora=tramonto][data-theme] #storia{background:#7c3a4f}
+html[data-ora=tramonto][data-theme] #formazione,html[data-ora=tramonto][data-theme] #incontri{background:#5e2d47}
+html[data-ora=tramonto][data-theme] #percorso{background:#934a48}
+html[data-ora=tramonto][data-theme] #scopri{background:#5e2d47}
+html[data-ora=tramonto][data-theme] #diario{background:linear-gradient(180deg,#3a1f33,#5e2d47)}
+html[data-ora=tramonto][data-theme] #approfondimenti{background:linear-gradient(180deg,#31192b 0%,#4a2238 60%,#3a1f33 100%)}
+html[data-ora=tramonto][data-theme] footer{background:#4f2440}
+html[data-ora=tramonto][data-theme] header{background:#3a1f33!important}
+html[data-ora=sera][data-theme]{background:#1d1b3a;--bg:#1d1b3a;--lav:#2b2952;--indigo:#433c7c;--line:rgba(255,255,255,.12)}
+html[data-ora=sera][data-theme] body{background:#1d1b3a}
+html[data-ora=sera][data-theme] #cerca,html[data-ora=sera][data-theme] #laboratori,html[data-ora=sera][data-theme] #pratiche{background:linear-gradient(180deg,#2b2952 0%,#373466 100%)}
+html[data-ora=sera][data-theme] #chi-sono,html[data-ora=sera][data-theme] #approcci{background:linear-gradient(180deg,#1d1b3a 0%,#2b2952 100%)}
+html[data-ora=sera][data-theme] #storia{background:#373466}
+html[data-ora=sera][data-theme] #formazione,html[data-ora=sera][data-theme] #incontri{background:#2b2952}
+html[data-ora=sera][data-theme] #percorso{background:#433c7c}
+html[data-ora=sera][data-theme] #scopri{background:#2b2952}
+html[data-ora=sera][data-theme] #diario{background:linear-gradient(180deg,#1d1b3a,#2b2952)}
+html[data-ora=sera][data-theme] #approfondimenti{background:linear-gradient(180deg,#191733 0%,#24214a 60%,#1d1b3a 100%)}
+html[data-ora=sera][data-theme] footer{background:#26234a}
+html[data-ora=sera][data-theme] header{background:#1d1b3a!important}
+html[data-ora=notte][data-theme]{background:#0e0f1f;--bg:#0e0f1f;--lav:#151a30;--indigo:#252c52;--line:rgba(255,255,255,.12)}
+html[data-ora=notte][data-theme] body{background:#0e0f1f}
+html[data-ora=notte][data-theme] #cerca,html[data-ora=notte][data-theme] #laboratori,html[data-ora=notte][data-theme] #pratiche{background:linear-gradient(180deg,#151a30 0%,#1c2240 100%)}
+html[data-ora=notte][data-theme] #chi-sono,html[data-ora=notte][data-theme] #approcci{background:linear-gradient(180deg,#0e0f1f 0%,#151a30 100%)}
+html[data-ora=notte][data-theme] #storia{background:#1c2240}
+html[data-ora=notte][data-theme] #formazione,html[data-ora=notte][data-theme] #incontri{background:#151a30}
+html[data-ora=notte][data-theme] #percorso{background:#252c52}
+html[data-ora=notte][data-theme] #scopri{background:#151a30}
+html[data-ora=notte][data-theme] #diario{background:linear-gradient(180deg,#0e0f1f,#151a30)}
+html[data-ora=notte][data-theme] #approfondimenti{background:linear-gradient(180deg,#0c0d1b 0%,#141a30 60%,#0e0f1f 100%)}
+html[data-ora=notte][data-theme] footer{background:#141830}
+html[data-ora=notte][data-theme] header{background:#0e0f1f!important}
+html[data-ora] body,html[data-ora] main>div>section,html[data-ora] header,html[data-ora] footer{transition:background-color .8s ease}
+</style>
 </head>
 <body>
 
@@ -1003,6 +1090,8 @@ main,footer{transition:opacity .35s ease}
 </style>
 <style id="cielo-css">
 html[data-ora=alba] .open{background:radial-gradient(ellipse 110% 45% at 50% 105%,rgba(255,176,122,.62),rgba(255,176,122,0) 70%),radial-gradient(ellipse 100% 40% at 50% -5%,rgba(244,206,226,.55),rgba(244,206,226,0) 70%),linear-gradient(178deg,#b59bcb 0%,#a283b4 34%,#9a7aa4 62%,#c48a7f 100%)!important}
+html[data-ora=mattino] .open{background:radial-gradient(ellipse 110% 45% at 50% 105%,rgba(255,200,160,.5),rgba(255,200,160,0) 70%),radial-gradient(ellipse 100% 40% at 50% -5%,rgba(214,226,250,.6),rgba(214,226,250,0) 70%),linear-gradient(178deg,#a3b2dc 0%,#a79bd2 40%,#b296c4 70%,#cf9aa8 100%)!important}
+html[data-ora=giorno] .open{background:radial-gradient(ellipse 110% 50% at 50% 108%,rgba(255,178,120,.62),rgba(255,178,120,0) 70%),radial-gradient(ellipse 90% 35% at 50% -5%,rgba(236,214,250,.5),rgba(236,214,250,0) 70%),linear-gradient(178deg,#a387cf 0%,#b48ac6 38%,#cf91a6 68%,#e8a07e 100%)!important}
 html[data-ora=tramonto] .open{background:radial-gradient(ellipse 110% 50% at 50% 108%,rgba(255,150,90,.7),rgba(255,150,90,0) 70%),radial-gradient(ellipse 90% 35% at 50% -5%,rgba(226,190,240,.45),rgba(226,190,240,0) 70%),linear-gradient(178deg,#8c6aab 0%,#9a5f8e 38%,#b8676f 68%,#d9875f 100%)!important}
 html[data-ora=sera] .open{background:radial-gradient(ellipse 90% 34% at 50% 20%,rgba(220,190,255,.28),rgba(220,190,255,0) 70%),radial-gradient(ellipse 100% 30% at 50% 110%,rgba(224,125,74,.22),rgba(224,125,74,0) 70%),linear-gradient(178deg,#6d5a94 0%,#54437a 40%,#3d2f5b 74%,#2b2142 100%)!important}
 html[data-ora=notte] .open{background:radial-gradient(ellipse 80% 30% at 50% 18%,rgba(150,140,255,.18),rgba(150,140,255,0) 70%),linear-gradient(178deg,#3a305f 0%,#2b2249 42%,#1e1733 74%,#150f24 100%)!important}
@@ -1866,9 +1955,10 @@ sel('07:30');
 }}
 /* ===== Il cielo di Cinisi: saluto in Home ===== */
 try{const ST=SITE.sito||{},C=window.CIELO,el=document.getElementById('ora-line');
-  if(ST.cielo_dinamico===false){document.documentElement.removeAttribute('data-ora');if(el)el.remove()}
+  if(ST.cielo_dinamico===false){document.documentElement.removeAttribute('data-ora');document.documentElement.classList.remove('chiaro');const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content','#1a1424');if(el)el.remove()}
   else if(C&&el){const f=d=>d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Rome'}),h=+new Date().toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Europe/Rome'}),T=Date.now();
     const t={alba:T<C.sorge.getTime()?'Buongiorno. Tra poco sorge il sole su Cinisi, alle '+f(C.sorge)+'.':'Buongiorno. Il sole è sorto su Cinisi alle '+f(C.sorge)+'.',
+     mattino:'Buongiorno. Oggi a Cinisi il sole è sorto alle '+f(C.sorge)+' e tramonterà alle '+f(C.tramonta)+'.',
      giorno:(h<13?'Buongiorno.':'Buon pomeriggio.')+' Oggi a Cinisi il sole tramonta alle '+f(C.tramonta)+'.',
      tramonto:T<C.tramonta.getTime()?'Buonasera. A Cinisi il sole sta per tramontare, alle '+f(C.tramonta)+'.':'Buonasera. Il sole è appena tramontato su Cinisi.',
      sera:'Buonasera. Il sole è tramontato alle '+f(C.tramonta)+': è il momento di rallentare.',
@@ -2030,7 +2120,7 @@ try{const ST=SITE.sito||{},C=window.CIELO,el=document.getElementById('ora-line')
  const V=document.querySelector('[data-view="approfondimenti"]'),page=$('st-page'),main=$('st-main');
  let KEY='';try{KEY=sessionStorage.getItem('adm-k')||''}catch(e){}
  const api=(p,o={})=>fetch(URLS+p,{...o,headers:{...(o.headers||{}),'Authorization':'Bearer '+KEY}});
- const showAdm=async()=>{main.hidden=true;page.hidden=false;scrollTo(0,0);
+ const showAdm=async()=>{main.hidden=true;page.hidden=false;scrollTo(0,0);{const R=document.documentElement;R.classList.remove('chiaro');R.removeAttribute('data-ora');const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content','#1a1424')}
    if(!ON){page.innerHTML='<div class="adm-box"><h1>Area riservata</h1><p class="st-empty">Il servizio delle domande non è ancora collegato: inserisci il suo indirizzo in Pages CMS → Impostazioni.</p></div>';return}
    if(!KEY){page.innerHTML='<div class="adm-box"><h1>Area riservata</h1><p class="soft">Qui Caterina legge le domande anonime. Inserisci la chiave di accesso.</p><form class="adm-key" id="adm-f"><input id="adm-k" type="password" autocomplete="current-password" placeholder="Chiave di accesso" aria-label="Chiave di accesso"><button class="btn" type="submit">Entra</button></form><p class="qa-ok" id="adm-m"></p></div>';
      $('adm-f').addEventListener('submit',e=>{e.preventDefault();KEY=$('adm-k').value.trim();try{sessionStorage.setItem('adm-k',KEY)}catch(x){}showAdm()});return}
