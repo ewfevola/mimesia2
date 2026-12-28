@@ -9,19 +9,40 @@
       "id": "relazioni",
       "nome": "La stanza delle relazioni",
       "descrizione": "Come ci leghiamo agli altri, quanto ci avviciniamo e quanto ci proteggiamo. Il modo in cui amiamo, e quello in cui ci lasciamo amare.",
-      "temi": ["Quanto di noi lasciamo agli altri?", "Attaccamento e distanza", "Confini personali", "Dipendenza e autonomia", "Il bisogno di essere visti", "Le relazioni che cambiano forma"]
+      "temi": [
+        "Quanto di noi lasciamo agli altri?",
+        "Attaccamento e distanza",
+        "Confini personali",
+        "Dipendenza e autonomia",
+        "Il bisogno di essere visti",
+        "Le relazioni che cambiano forma"
+      ]
     },
     {
       "id": "emozioni",
       "nome": "La stanza delle emozioni",
       "descrizione": "Quello che sentiamo, anche quando non sappiamo ancora come chiamarlo. Le emozioni scomode, quelle che si contraddicono, quelle che ci sorprendono.",
-      "temi": ["Cosa succede quando non riusciamo a dare un nome a quello che sentiamo?", "Rabbia e frustrazione", "Vergogna e senso di colpa", "Paura e vulnerabilità", "Ambivalenza", "Emozioni contraddittorie"]
+      "temi": [
+        "Cosa succede quando non riusciamo a dare un nome a quello che sentiamo?",
+        "Rabbia e frustrazione",
+        "Vergogna e senso di colpa",
+        "Paura e vulnerabilità",
+        "Ambivalenza",
+        "Emozioni contraddittorie"
+      ]
     },
     {
       "id": "passaggi",
       "nome": "La stanza dei passaggi",
       "descrizione": "Lutti, separazioni, trasformazioni, cambiamenti, nuovi inizi e momenti in cui non sappiamo ancora cosa diventeremo.",
-      "temi": ["Lutti", "Separazioni", "Trasformazioni", "Cambiamenti", "Nuovi inizi", "Quando non sappiamo ancora cosa diventeremo"]
+      "temi": [
+        "Lutti",
+        "Separazioni",
+        "Trasformazioni",
+        "Cambiamenti",
+        "Nuovi inizi",
+        "Quando non sappiamo ancora cosa diventeremo"
+      ]
     }
   ],
   "articoli": [
@@ -31,10 +52,9 @@
       "autore": "Caterina Vitale",
       "qualifica": "Psicologa e psicoterapeuta",
       "data": "2026-12-23",
-      "immagine": "",
       "sommario": "Un confine non è un muro: è la pelle della relazione. Dice dove finisco io, e permette all'altro di incontrarmi davvero.",
       "testo": "*Articolo di esempio per vedere l'impaginazione: da sostituire con il testo di Caterina.*\n\nCapita di dire sì quando avremmo voluto dire no. Di sentirci stanchi dopo un incontro senza sapere perché, o di arrabbiarci con qualcuno per qualcosa che non gli abbiamo mai chiesto apertamente.\n\n## Un confine non è un muro\n\nIn Gestalt si parla di *confine di contatto*: il luogo in cui io incontro l'altro. Non serve a separarci, serve a farci sentire dove siamo. Senza un confine non c'è incontro, c'è confusione.\n\n## Da dove cominciare\n\n- Notare il corpo: spesso dice no prima delle parole.\n- Dare un nome a ciò che si sente, senza giudicarlo.\n- Provare con piccoli no, in situazioni semplici.\n\n> Un confine chiaro è un regalo anche per chi ci sta accanto: sa dove trovarci.\n\nSe questo tema ti riguarda, puoi portarlo in un colloquio: è uno dei temi su cui si lavora più spesso.",
-      "bozza": true
+      "bozza": false
     }
   ],
   "dizionario": {
@@ -59,8 +79,6 @@
         "autore": "Irvin D. Yalom",
         "argomento": "Psicoterapia",
         "perche": "Esempio: brevi capitoli in cui uno psichiatra racconta cosa accade davvero nella stanza di terapia.",
-        "copertina": "",
-        "link": "",
         "bozza": true
       },
       {
@@ -68,8 +86,6 @@
         "autore": "Jon Kabat-Zinn",
         "argomento": "Mindfulness",
         "perche": "Esempio: il testo da cui nasce il programma di riduzione dello stress basato sulla consapevolezza.",
-        "copertina": "",
-        "link": "",
         "bozza": true
       },
       {
@@ -77,8 +93,6 @@
         "autore": "Bessel van der Kolk",
         "argomento": "Emozioni e corpo",
         "perche": "Esempio: come le esperienze difficili restano nel corpo, e cosa può aiutare a ritrovare sicurezza.",
-        "copertina": "",
-        "link": "",
         "bozza": true
       }
     ]
