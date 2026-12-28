@@ -2,7 +2,8 @@
 <html lang="it" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script id="base-sito">/* indirizzo della cartella del sito: resta fisso anche quando la barra mostra p/....html */(function(){var B=location.href.split(/[?#]/)[0].replace(/[^/]*$/,"");window.__BASE=B;window.__BP=new URL(B).pathname;var b=document.createElement("base");b.href=B;document.head.appendChild(b)})();</script>
+<script id="base-sito">/* indirizzo della cartella del sito: resta fisso anche quando la barra mostra p/....html */(function(){var B=location.href.split(/[?#]/)[0].replace(/[^/]*$/,"");window.__BASE=B;window.__BP=new URL(B).pathname;var b=document.createElement("base");b.href=B;document.head.appendChild(b);var R=document.documentElement,Q=new URLSearchParams(location.search);window.__arrDone=function(){if(!R.classList.contains("arr"))return;R.classList.add("arr-off");setTimeout(function(){R.classList.remove("arr","arr-off")},380)};if(["lascia","lettera","leggi","parola","stanza","pratica","vai"].some(function(k){return Q.has(k)})&&!Q.has("da")&&!Q.has("m")){R.classList.add("arr");window.__ARR={lascia:Q.has("lascia"),lettera:Q.has("lettera"),art:Q.has("leggi")||Q.has("parola")||Q.has("stanza"),pratica:Q.has("pratica")};setTimeout(window.__arrDone,3000)}})();</script>
+<style id="arrivo-css">html.arr::before{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--bg,#1a1424);transition:opacity .35s ease;pointer-events:none}html.arr-off::before{opacity:0}</style>
 
 <meta name="theme-color" content="#1a1424">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1393,6 +1394,7 @@ const route=()=>{
   if(el&&el.id!==v.dataset.view&&el!==v.firstElementChild)el.scrollIntoView();else window.scrollTo(0,0);
   if(v.dataset.view==='laboratori'){place();labSound()}
   /* l'indirizzo in alto segue la pagina: chi lo copia e lo manda porta lì, con l'anteprima se esiste */
+  if(window.__ARR){const A=window.__ARR;if(id!=='home'&&!A.lascia&&!A.lettera&&!A.pratica&&(!A.art||/^(articolo|parola|stanza)-/.test(id)))window.__arrDone()}
   window.__last={id,v:v.dataset.view,el:!!el};if(!(window.__r0===undefined&&id==='home'))syncURL();
   window.__r0=1;
 };
@@ -1763,7 +1765,7 @@ document.querySelectorAll('.pr').forEach(b=>{const w=document.createElement('div
   x.addEventListener('click',e=>{e.stopPropagation();window.openMs?openMs('pratica',b.dataset.p):shareP(b.dataset.p)});w.append(x)});
 document.getElementById('pshare').addEventListener('click',()=>window.openMs?openMs('pratica',cur):shareP(cur));
 /* arrivo da un link condiviso: ?pratica=respiro apre la pratica, pronta a partire */
-{const q=new URLSearchParams(location.search).get('pratica');if(q&&P[q])setTimeout(()=>{try{open(q);pause();pp.textContent='Inizia';pv.play().catch(()=>{})}catch(e){}},450)}
+{const q=new URLSearchParams(location.search).get('pratica');if(q&&P[q])setTimeout(()=>{try{open(q);pause();pp.textContent='Inizia';pv.play().catch(()=>{})}catch(e){}window.__arrDone&&__arrDone()},300)}
 pp.addEventListener('click',()=>run?pause():play());
 document.getElementById('pclose').addEventListener('click',close);
 const park=()=>{[pa,pb].forEach(x=>{const u=x.getAttribute('src');if(u){x.dataset.s=u;x.dataset.t=x.currentTime||0;x.pause();x.removeAttribute('src');x.load()}});relUnlock()};
@@ -1782,6 +1784,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 if(location.hash){try{history.replaceState(null,'',window.__BP+location.search)}catch(e){}}
 scrollTo(0,0);
 {const q=new URLSearchParams(location.search).get('pratica');if(q){window.__h='#pratiche';try{history.replaceState(null,'',window.__BP)}catch(e){}}}
+{const Qa=new URLSearchParams(location.search);if(!Qa.get('vai')&&(Qa.get('leggi')||Qa.get('parola')||Qa.get('stanza')))window.__h='#approfondimenti'}
 {const v=new URLSearchParams(location.search).get('vai');if(v&&/^[a-z-]+$/.test(v)&&document.getElementById(v)){window.__h='#'+v;try{history.replaceState(null,'',window.__BP)}catch(e){}}}
 addEventListener('hashchange',e=>{if(!e.__v)window.__h=null});
 addEventListener('hashchange',route);route();
@@ -1987,7 +1990,7 @@ sel('07:30');
    if(window.mmShare)mmShare('Lascia andare un pensiero','lascia-andare','lascia=1')};
  const lsb=document.getElementById('la-share');if(lsb)lsb.addEventListener('click',shareLa);
  /* arrivo da un link condiviso: ?lascia=1 apre subito lo spazio */
- if(new URLSearchParams(location.search).get('lascia')){try{history.replaceState(null,'',window.__BP)}catch(e){}CNT('lascia-arrivo');setTimeout(()=>{try{open()}catch(e){}},700)}
+ if((window.Q0||new URLSearchParams(location.search)).get('lascia')){try{history.replaceState(null,'',window.__BP)}catch(e){}CNT('lascia-arrivo');setTimeout(()=>{try{open()}catch(e){}window.__arrDone&&__arrDone()},60)}
  en.addEventListener('click',e=>{const b=e.target.closest('[data-la]');if(!b)return;
   if(b.dataset.la==='condividi'){shareLa();return}
   if(b.dataset.la==='ancora'){SOSON=false;msg.hidden=true;window.gcHit&&gcHit('lascia-andare-ancora','Lascia andare: un altro',true);en.hidden=true;wr.hidden=false;phase='write';setTimeout(()=>ta.focus(),200)}
@@ -2017,7 +2020,7 @@ sel('07:30');
   const shareLt=()=>{window.gcHit&&gcHit('lettera-condivide','Lettera: condivisa',true);if(window.mmShare)mmShare('Scrivi a te, per dopo','lettera','vai=lettera&lettera=1')};
   $('lt-share').addEventListener('click',shareLt);$('lt-share2').addEventListener('click',shareLt);
   /* arrivo da un link condiviso: ?lettera=1 apre subito il foglio */
-  if(window.Q0&&Q0.get('lettera')){window.gcHit&&gcHit('lettera-arrivo','Lettera: arrivo da link',true);setTimeout(()=>{try{open()}catch(e){}},900)}
+  if(window.Q0&&Q0.get('lettera')){window.gcHit&&gcHit('lettera-arrivo','Lettera: arrivo da link',true);setTimeout(()=>{try{open()}catch(e){}window.__arrDone&&__arrDone()},120)}
 $('lt-close').addEventListener('click',close);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});addEventListener('hashchange',()=>{if(!ov.hidden)close()});
  ta.addEventListener('input',()=>{n.textContent=ta.value.length;seal.disabled=!ta.value.trim()});
@@ -2152,8 +2155,8 @@ try{const ST=SITE.sito||{};
    showMain()};
  addEventListener('hashchange',()=>setTimeout(render,0));
  /* link condivisi: ?leggi=…, ?parola=…, ?stanza=… */
- const Q=new URLSearchParams(location.search),go=Q.get('leggi')?'articolo-'+Q.get('leggi'):Q.get('parola')?'parola-'+Q.get('parola'):Q.get('stanza')?'stanza-'+Q.get('stanza'):'';
- if(go&&document.getElementById(go)){try{history.replaceState(null,'',window.__BP)}catch(e){}setTimeout(()=>{window.__h='#'+go;const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},50)}
+ const Q=window.Q0||new URLSearchParams(location.search),go=Q.get('leggi')?'articolo-'+Q.get('leggi'):Q.get('parola')?'parola-'+Q.get('parola'):Q.get('stanza')?'stanza-'+Q.get('stanza'):'';
+ if(go&&document.getElementById(go)){try{history.replaceState(null,'',window.__BP)}catch(e){}setTimeout(()=>{window.__h='#'+go;const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},50)}else if(go&&window.__arrDone)__arrDone();
 }}
 /* ===== Come lavoro (Chi sono) ===== */
 {const box=document.getElementById('ap-list');if(box){

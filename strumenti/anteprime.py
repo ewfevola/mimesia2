@@ -281,6 +281,7 @@ def page(name, title, desc, image, target, kind='website'):
         target = target + ('&' if '?' in target else '?') + 'ora=' + TONE
     url = BASE + 'p/' + name + '.html'
     img = BASE + image
+    bg, fg = {'mattino': ('#f6e4e1', '#2e2338'), 'giorno': ('#ece4f8', '#2e2338')}.get(TONE, ('#131126', '#efe9f3'))
     doc = f'''<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -307,7 +308,7 @@ def page(name, title, desc, image, target, kind='website'):
 <meta name="twitter:image" content="{E(img)}">
 <meta name="theme-color" content="#1a1424">
 <meta name="robots" content="noindex, follow">
-<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#1a1424;color:#efe9f3;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}}a{{color:#f0b48a}}</style>
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:{bg};color:{fg};font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}}a{{color:#c4643a}}p{{opacity:0;animation:vedi .3s 1.5s forwards}}@keyframes vedi{{to{{opacity:1}}}}</style>
 </head>
 <body>
 <p>Ti porto su <a href="{E(target)}">{E(title)}</a>…</p>
