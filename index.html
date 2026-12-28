@@ -58,7 +58,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   return {sorge:t(Jt-w/360),tramonta:t(Jt+w/360)}}
  var now=new Date(),s=sun(now),m=6e4,r=s.sorge.getTime(),st=s.tramonta.getTime(),T=now.getTime(),ora;
  var noon=(r+st)/2;if(T>=r-50*m&&T<noon)ora='mattino';else if(T>=noon&&T<st-30*m)ora='giorno';else ora='sera';
- try{var q=new URLSearchParams(location.search).get('ora'),Q={alba:'mattino',mattino:'mattino',giorno:'giorno',tramonto:'sera',sera:'sera',notte:'sera'};if(Q[q])ora=Q[q]}catch(e){}
+ try{var q=new URLSearchParams(location.search).get('ora'),Q={alba:'mattino',mattino:'mattino',giorno:'giorno',tramonto:'sera',sera:'sera',notte:'sera'};if(Q[q]){ora=Q[q];window.__ORAF=1}}catch(e){}
  window.CIELO={ora:ora,sorge:s.sorge,tramonta:s.tramonta,now:now};document.documentElement.setAttribute('data-ora',ora);if(ora!=='sera')document.documentElement.classList.add('chiaro');
  var TC={mattino:'#ece4f8',giorno:'#f6e4e1',sera:'#131126'};if(TC[ora]){var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',TC[ora])}})();
 </script>
@@ -1346,6 +1346,7 @@ const syncURL=()=>{try{const L=window.__last;if(!L||L.id==='area-riservata')retu
   else if(id==='lascia'){name='lascia-andare';q.set('vai','lascia')}
   else if(v!=='home'){if(PV[v])name='pagina-'+v;q.set('vai',id===v||!el?v:id)}
   else if(el&&id!=='home'&&id!=='non-contarmi'&&id!=='contami')q.set('vai',id);
+  else if(window.__ORAF&&[...new URLSearchParams(location.search).keys()].every(k=>k==='ora'||k==='anteprima'))name='pagina-home';
   const t=window.TONO?TONO():'',nt=name&&t&&PL.includes(name+'-'+t)?name+'-'+t:name;
   const u=nt&&PL.includes(nt)?window.__BP+'p/'+nt+'.html':window.__BP+(q.toString()?'?'+q.toString():'');
   if(u!==location.pathname+location.search)history.replaceState(null,'',u)}catch(e){}};
@@ -2208,7 +2209,7 @@ window.TONO=()=>{const o=document.documentElement.dataset.ora;return /^(mattino|
 /* Condivisione con anteprima: usa p/<nome>.html (creata su GitHub da strumenti/anteprime.py) se esiste */
 (function(){
  const base=()=>window.__BASE;
- let LIST=null;const list=()=>LIST||(LIST=fetch('p/elenco.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(L=>{window.__PL=Array.isArray(L)?L:[];window.__resync&&window.__r0&&__resync();return window.__PL}));
+ let LIST=null;const list=()=>LIST||(LIST=fetch('p/elenco.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(L=>{window.__PL=Array.isArray(L)?L:[];window.__resync&&window.__last&&(window.__last.id!=='home'||window.__ORAF)&&__resync();return window.__PL}));
  list();
  const toast=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
  window.mmShare=async(title,name,fallbackQ)=>{
