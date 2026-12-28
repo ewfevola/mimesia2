@@ -60,7 +60,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
  window.CIELO={ora:ora,sorge:s.sorge,tramonta:s.tramonta,now:now};document.documentElement.setAttribute('data-ora',ora);if(/^(alba|mattino|giorno)$/.test(ora))document.documentElement.classList.add('chiaro');
  var TC={alba:'#fbeff0',mattino:'#f6f3fb',giorno:'#fdf4ec',tramonto:'#3a1f33',sera:'#1d1b3a',notte:'#0e0f1f'};if(TC[ora]){var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',TC[ora])}})();
 </script>
-<style id="menu-largo">@media(max-width:1180px) and (min-width:861px){header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}}</style>
+<style id="menu-largo">@media(max-width:1240px) and (min-width:861px){header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}}</style>
+<style id="diz-css">
+.diz-page .st-dict{margin-top:0}
+.diz-page .st-dict h2{font-size:clamp(34px,6vw,56px);line-height:1.08}
+.diz-page.qa-page .st-qa{margin-top:64px}
+.qa-page .st-qa,.let-page .st-books,.diz-page .st-dict{scroll-margin-top:110px}
+</style>
 <style id="chiaro-auto">
 /* versione chiara (alba, mattino, giorno): generata da tools/chiaro.py */
 html.chiaro[data-theme]{color-scheme:light!important}
@@ -158,7 +164,7 @@ header .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px)
 .logo img{width:36px;height:auto}
 .logo b{font:500 28px/1 "Fraunces",serif}
 nav{display:flex;gap:2px;margin-left:auto}
-nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 11px;border-radius:999px;white-space:nowrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 11px;border-radius:999px;white-space:nowrap;flex-shrink:0}
 nav a[aria-current=page]{background:var(--lav)}
 nav a:hover{color:var(--candle)}
 #menu{display:none;margin-left:auto;width:48px;height:48px;border:0;background:transparent;padding:12px 10px;cursor:pointer;flex-direction:column;justify-content:space-between}
@@ -166,12 +172,12 @@ nav a:hover{color:var(--candle)}
 #menu[aria-expanded=true] i:nth-child(1){transform:translateY(10px) rotate(45deg)}
 #menu[aria-expanded=true] i:nth-child(2){opacity:0}
 #menu[aria-expanded=true] i:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
-@media(max-width:1180px){#menu{display:flex}nav{display:none;position:fixed;left:0;right:0;top:var(--hh,64px);bottom:0;flex-direction:column;justify-content:safe center;align-items:center;gap:4px;background:var(--bg);padding:24px;overflow-y:auto}nav.show{display:flex}nav a{font:500 clamp(24px,4.2vh,32px)/1.1 "Fraunces",serif;padding:7px 26px;white-space:nowrap}nav a[aria-current=page]{background:none;color:var(--candle)}body.lock{overflow:hidden}}
+@media(max-width:1240px){#menu{display:flex}nav{display:none;position:fixed;left:0;right:0;top:var(--hh,64px);bottom:0;flex-direction:column;justify-content:safe center;align-items:center;gap:4px;background:var(--bg);padding:24px;overflow-y:auto}nav.show{display:flex}nav a{font:500 clamp(24px,4.2vh,32px)/1.1 "Fraunces",serif;padding:7px 26px;white-space:nowrap}nav a[aria-current=page]{background:none;color:var(--candle)}body.lock{overflow:hidden}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="Studio MiMesia, home"><img src="img/logo-brain.png" alt="" width="36" height="40"><b>Studio MiMesia</b></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Apri il menu"><i></i><i></i><i></i></button>
-  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#approfondimenti">Approfondimenti</a><a href="#domande">Domande</a><a href="#letture">Letture</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#chi-sono">Chi sono</a><a href="#laboratori">Laboratori</a><a href="#pratiche">Pratiche</a><a href="#diario">Diario</a><a href="#approfondimenti">Approfondimenti</a><a href="#dizionario">Dizionario</a><a href="#letture">Letture</a><a href="#studio">Lo studio</a><a href="#contatti">Contatti</a></nav>
 </div></header>
 
 <main>
@@ -215,7 +221,7 @@ nav a:hover{color:var(--candle)}
 <section class="open band" id="home"><canvas class="uni" id="uni" aria-hidden="true"></canvas>
 <div class="wrap">
   <div>
-    <p class="ora-line" id="ora-line" aria-live="polite"></p>
+    
     <div class="tag"><span class="lg"><img src="img/logo-brain.png" alt="Logo MiMesia" width="50" height="56"></span><span data-k="home.studio">Studio di Psicologia
 e Psicoterapia</span></div>
     <h1><span data-k="home.titolo">Prima di tutto,</span><i data-k="home.titolo_corsivo">respira.</i></h1>
@@ -530,9 +536,6 @@ ha un centro</div></div>
     <p class="soft st-lead" data-k="approfondimenti.pagina.testo">Un luogo dove fermarsi a pensare.</p>
     <div class="st-rooms" id="st-rooms"></div>
     <div class="st-latest" id="st-latest"></div>
-    <a class="st-qa-link" href="#domande"><span class="hand">senza nome, senza giudizio</span><b>Le domande che non osi fare</b><span>Scrivi una domanda in forma anonima e leggi le risposte di Caterina →</span></a>
-    <section class="st-dict" id="dizionario"></section>
-    <a class="st-qa-link st-let-link" href="#letture"><span class="hand">da tenere sul comodino</span><b>Letture consigliate</b><span>Libri scelti da Caterina, divisi per argomento →</span></a>
   </div>
   <div id="st-page" hidden></div>
   <div id="st-anchors" hidden></div>
@@ -540,9 +543,10 @@ ha un centro</div></div>
 </div></section>
 </div>
 
-<!-- ============ DOMANDE ANONIME ============ -->
-<div data-view="domande" hidden>
-<section class="band qa-page"><div class="wrap">
+<!-- ============ DIZIONARIO ============ -->
+<div data-view="dizionario" hidden>
+<section class="band qa-page diz-page"><div class="wrap">
+  <section class="st-dict" id="dizionario"></section>
   <section class="st-qa" id="domande"></section>
 </div></section>
 </div>
@@ -1328,7 +1332,7 @@ try{const C=SITE.contatti||{},fix=u=>{u=String(u||'').trim();if(!u)return'';if(!
   document.querySelectorAll('[data-soc=facebook]').forEach(a=>{if(fb&&fb!=='https://-'){a.href=fb;a.hidden=false}else a.hidden=true})}catch(e){}
 {
 /* Pagine */
-const views=[...document.querySelectorAll('[data-view]')],links=[...document.querySelectorAll('nav a')],nav=document.getElementById('nav'),menu=document.getElementById('menu');
+const views=[...document.querySelectorAll('[data-view]')],links=[...document.querySelectorAll('#nav a')],nav=document.getElementById('nav'),menu=document.getElementById('menu');
 const route=()=>{
   const id=decodeURIComponent((window.__h!=null?window.__h:location.hash).slice(1))||'home';
   const el=document.getElementById(id);
@@ -1336,7 +1340,8 @@ const route=()=>{
   views.forEach(x=>x.hidden=x!==v);
   if(v.dataset.view!=='home'&&bt)stop();
   if(v.dataset.view!=='laboratori'&&labsOn)labsOff();
-  links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v.dataset.view)&&a.setAttribute('aria-current','page'));
+  const vv=/^parola-/.test(id)?'dizionario':v.dataset.view;
+  links.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+vv)&&a.setAttribute('aria-current','page'));
   nav.classList.remove("show");menu.setAttribute('aria-expanded','false');document.body.classList.remove('lock');
   if(el&&el.id!==v.dataset.view&&el!==v.firstElementChild)el.scrollIntoView();else window.scrollTo(0,0);
   if(v.dataset.view==='laboratori'){place();labSound()}
