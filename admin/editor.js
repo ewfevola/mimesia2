@@ -107,7 +107,7 @@
         if (!r.ok || !j.ok) throw new Error(j.errore || r.status);
         obj[key] = j.path; mark(); st.textContent = 'Caricato. Ricordati di salvare.';
         show(j.path, kind === 'video' ? null : data);
-      } catch (e) { st.textContent = 'Caricamento non riuscito (' + e.message + ').'; }
+      } catch (e) { st.textContent = 'Caricamento non riuscito. ' + why(e); }
       inp.value = '';
     });
     box.append(el('div', { class: 'ed-acts' },
@@ -232,7 +232,7 @@
     root.append(el('p', { class: 'soft', text: 'Caricamento…' }));
     let j;
     try { const r = await api('/contenuti/' + sez.id); j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.errore || r.status); }
-    catch (e) { root.textContent = ''; root.append(el('div', { class: 'ed-msg', text: 'Non riesco ad aprire la sezione (' + e.message + ').' }), el('button', { type: 'button', class: 'ed-b', text: '← Sezioni', onclick: home })); return; }
+    catch (e) { root.textContent = ''; root.append(el('div', { class: 'ed-msg', text: 'Non riesco ad aprire la sezione. ' + why(e) }), el('button', { type: 'button', class: 'ed-b', text: '← Sezioni', onclick: home })); return; }
     cur = { sez, sha: j.sha, dati: j.dati && typeof j.dati === 'object' ? j.dati : {} };
     cur.orig = JSON.parse(JSON.stringify(cur.dati));
     dirty = false;
@@ -241,12 +241,12 @@
     save.addEventListener('click', async () => {
       save.disabled = true; st.textContent = 'Salvataggio…';
       try {
-        const r = await api('/contenuti/' + sez.id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dati: prune(JSON.parse(JSON.stringify(cur.dati)), cur.orig), sha: cur.sha }) });
+        const r = await api('/contenuti/' + sez.id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dati: prune(JSON.parse(JSON.stringify(cur.dati)), cur.orig), sha: cur.sha }) });
         const k = await r.json();
         if (r.status === 409) { st.textContent = 'Questa sezione è stata modificata altrove (forse da Pages CMS). Riaprila per vedere la versione aggiornata, poi rifai la modifica.'; return; }
         if (!r.ok || !k.ok) throw new Error(k.errore || r.status);
         cur.sha = k.sha; cur.orig = prune(JSON.parse(JSON.stringify(cur.dati)), cur.orig); dirty = false; st.textContent = 'Salvato ✓ Il sito si aggiorna da solo in 1–2 minuti.';
-      } catch (e) { st.textContent = 'Salvataggio non riuscito (' + e.message + '). Riprova.'; }
+      } catch (e) { st.textContent = 'Salvataggio non riuscito. ' + why(e); }
       finally { save.disabled = false; }
     });
     root.textContent = '';
@@ -258,6 +258,15 @@
     scrollTo(0, 0);
   }
 
+  // spiegazioni comprensibili per gli errori di GitHub
+  const why = e => {
+    const m = String(e && e.message || e);
+    if (/github 401/.test(m)) return 'GitHub non riconosce il permesso salvato su Cloudflare (GITHUB_TOKEN). Va rifatto il token e incollato di nuovo nel servizio.';
+    if (/github 403/.test(m)) return 'Il permesso GitHub non basta: il token deve avere "Contents: Read and write" sul repository del sito.';
+    if (/github 404/.test(m)) return 'GitHub non trova il repository: controlla la voce REPO nel servizio (es. ewfevola/mimesia2) e che il token includa quel repository.';
+    if (/github non collegato/.test(m)) return 'Nel servizio Cloudflare mancano GITHUB_TOKEN e REPO.';
+    return m;
+  };
   window.MiMesiaEditor = {
     mount(container, apiFn) {
       api = apiFn; root = container;
