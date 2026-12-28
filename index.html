@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
  var noon=(r+st)/2;if(T>=r-50*m&&T<noon)ora='mattino';else if(T>=noon&&T<st-30*m)ora='giorno';else ora='sera';
  try{var q=new URLSearchParams(location.search).get('ora'),Q={alba:'mattino',mattino:'mattino',giorno:'giorno',tramonto:'sera',sera:'sera',notte:'sera'};if(Q[q]){ora=Q[q];window.__ORAF=1}}catch(e){}
  window.CIELO={ora:ora,sorge:s.sorge,tramonta:s.tramonta,now:now};document.documentElement.setAttribute('data-ora',ora);if(ora!=='sera')document.documentElement.classList.add('chiaro');
- var TC={mattino:'#ece4f8',giorno:'#f6e4e1',sera:'#131126'};if(TC[ora]){var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',TC[ora])}})();
+ var TC={mattino:'#f6e4e1',giorno:'#ece4f8',sera:'#131126'};if(TC[ora]){var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',TC[ora])}})();
 </script>
 <style id="menu-largo">@media(max-width:1240px) and (min-width:861px){header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--bg)!important}}</style>
 <style id="diz-css">
@@ -125,31 +125,31 @@ html.chiaro .gal-chips button[aria-pressed=true]{background:#f0b48a;border-color
 
 </style>
 <style id="cielo-sezioni">
-/* tre fasi: mattino lilla chiaro, pomeriggio lilla aranciato, sera scura */
-html[data-ora=mattino][data-theme]{background:#ece4f8;--bg:#ece4f8;--lav:#e0d4f4;--indigo:#cbb8ea;--line:rgba(46,35,56,.12)}
-html[data-ora=mattino][data-theme] body{background:#ece4f8}
-html[data-ora=mattino][data-theme] #cerca,html[data-ora=mattino][data-theme] #laboratori,html[data-ora=mattino][data-theme] #pratiche{background:linear-gradient(180deg,#e0d4f4 0%,#d5c6ef 100%)}
-html[data-ora=mattino][data-theme] #chi-sono,html[data-ora=mattino][data-theme] #approcci{background:linear-gradient(180deg,#ece4f8 0%,#e0d4f4 100%)}
-html[data-ora=mattino][data-theme] #storia{background:#d5c6ef}
-html[data-ora=mattino][data-theme] #formazione,html[data-ora=mattino][data-theme] #incontri{background:#e0d4f4}
-html[data-ora=mattino][data-theme] #percorso{background:#cbb8ea}
-html[data-ora=mattino][data-theme] #scopri{background:#e0d4f4}
-html[data-ora=mattino][data-theme] #diario{background:linear-gradient(180deg,#ece4f8,#e0d4f4)}
-html[data-ora=mattino][data-theme] #approfondimenti{background:linear-gradient(180deg,#efe8f9 0%,#e3d8f4 60%,#ece4f8 100%)}
-html[data-ora=mattino][data-theme] footer{background:#dccff2}
-html[data-ora=mattino][data-theme] header{background:#ece4f8!important}
-html[data-ora=giorno][data-theme]{background:#f6e4e1;--bg:#f6e4e1;--lav:#f2ccb9;--indigo:#ddb6d4;--line:rgba(46,35,56,.12)}
-html[data-ora=giorno][data-theme] body{background:#f6e4e1}
-html[data-ora=giorno][data-theme] #cerca,html[data-ora=giorno][data-theme] #laboratori,html[data-ora=giorno][data-theme] #pratiche{background:linear-gradient(180deg,#f2ccb9 0%,#e2c9ec 100%)}
-html[data-ora=giorno][data-theme] #chi-sono,html[data-ora=giorno][data-theme] #approcci{background:linear-gradient(180deg,#f6e4e1 0%,#f2ccb9 100%)}
-html[data-ora=giorno][data-theme] #storia{background:#e2c9ec}
-html[data-ora=giorno][data-theme] #formazione,html[data-ora=giorno][data-theme] #incontri{background:#f2ccb9}
-html[data-ora=giorno][data-theme] #percorso{background:#ddb6d4}
-html[data-ora=giorno][data-theme] #scopri{background:#f2ccb9}
-html[data-ora=giorno][data-theme] #diario{background:linear-gradient(180deg,#f6e4e1,#f2ccb9)}
-html[data-ora=giorno][data-theme] #approfondimenti{background:linear-gradient(180deg,#f8e9e6 0%,#edd2e2 60%,#f6e4e1 100%)}
-html[data-ora=giorno][data-theme] footer{background:#e3c6e6}
-html[data-ora=giorno][data-theme] header{background:#f6e4e1!important}
+/* tre fasi: mattino lilla aranciato, pomeriggio lilla chiaro, sera scura */
+html[data-ora=giorno][data-theme]{background:#ece4f8;--bg:#ece4f8;--lav:#e0d4f4;--indigo:#cbb8ea;--line:rgba(46,35,56,.12)}
+html[data-ora=giorno][data-theme] body{background:#ece4f8}
+html[data-ora=giorno][data-theme] #cerca,html[data-ora=giorno][data-theme] #laboratori,html[data-ora=giorno][data-theme] #pratiche{background:linear-gradient(180deg,#e0d4f4 0%,#d5c6ef 100%)}
+html[data-ora=giorno][data-theme] #chi-sono,html[data-ora=giorno][data-theme] #approcci{background:linear-gradient(180deg,#ece4f8 0%,#e0d4f4 100%)}
+html[data-ora=giorno][data-theme] #storia{background:#d5c6ef}
+html[data-ora=giorno][data-theme] #formazione,html[data-ora=giorno][data-theme] #incontri{background:#e0d4f4}
+html[data-ora=giorno][data-theme] #percorso{background:#cbb8ea}
+html[data-ora=giorno][data-theme] #scopri{background:#e0d4f4}
+html[data-ora=giorno][data-theme] #diario{background:linear-gradient(180deg,#ece4f8,#e0d4f4)}
+html[data-ora=giorno][data-theme] #approfondimenti{background:linear-gradient(180deg,#efe8f9 0%,#e3d8f4 60%,#ece4f8 100%)}
+html[data-ora=giorno][data-theme] footer{background:#dccff2}
+html[data-ora=giorno][data-theme] header{background:#ece4f8!important}
+html[data-ora=mattino][data-theme]{background:#f6e4e1;--bg:#f6e4e1;--lav:#f2ccb9;--indigo:#ddb6d4;--line:rgba(46,35,56,.12)}
+html[data-ora=mattino][data-theme] body{background:#f6e4e1}
+html[data-ora=mattino][data-theme] #cerca,html[data-ora=mattino][data-theme] #laboratori,html[data-ora=mattino][data-theme] #pratiche{background:linear-gradient(180deg,#f2ccb9 0%,#e2c9ec 100%)}
+html[data-ora=mattino][data-theme] #chi-sono,html[data-ora=mattino][data-theme] #approcci{background:linear-gradient(180deg,#f6e4e1 0%,#f2ccb9 100%)}
+html[data-ora=mattino][data-theme] #storia{background:#e2c9ec}
+html[data-ora=mattino][data-theme] #formazione,html[data-ora=mattino][data-theme] #incontri{background:#f2ccb9}
+html[data-ora=mattino][data-theme] #percorso{background:#ddb6d4}
+html[data-ora=mattino][data-theme] #scopri{background:#f2ccb9}
+html[data-ora=mattino][data-theme] #diario{background:linear-gradient(180deg,#f6e4e1,#f2ccb9)}
+html[data-ora=mattino][data-theme] #approfondimenti{background:linear-gradient(180deg,#f8e9e6 0%,#edd2e2 60%,#f6e4e1 100%)}
+html[data-ora=mattino][data-theme] footer{background:#e3c6e6}
+html[data-ora=mattino][data-theme] header{background:#f6e4e1!important}
 html[data-ora=sera][data-theme]{background:#131126;--bg:#131126;--lav:#1b1836;--indigo:#2d275c;--line:rgba(255,255,255,.12)}
 html[data-ora=sera][data-theme] body{background:#131126}
 html[data-ora=sera][data-theme] #cerca,html[data-ora=sera][data-theme] #laboratori,html[data-ora=sera][data-theme] #pratiche{background:linear-gradient(180deg,#1b1836 0%,#242047 100%)}
@@ -1107,8 +1107,8 @@ main,footer{transition:opacity .35s ease}
 @media(max-width:600px){.lt-sheet{padding:22px 18px 20px}#lt-t{font-size:19px}.lt-done{margin-top:40vh}}
 </style>
 <style id="cielo-css">
-html[data-ora=mattino] .open{background:radial-gradient(ellipse 90% 40% at 50% -5%,rgba(255,255,255,.45),rgba(255,255,255,0) 70%),linear-gradient(178deg,#e7ddf7 0%,#d8c9f1 45%,#c9b5ea 100%)!important}
-html[data-ora=giorno] .open{background:radial-gradient(ellipse 110% 45% at 50% 108%,rgba(250,170,120,.6),rgba(250,170,120,0) 70%),linear-gradient(178deg,#e3cdee 0%,#e6c0d6 45%,#eeb49c 100%)!important}
+html[data-ora=giorno] .open{background:radial-gradient(ellipse 90% 40% at 50% -5%,rgba(255,255,255,.45),rgba(255,255,255,0) 70%),linear-gradient(178deg,#e7ddf7 0%,#d8c9f1 45%,#c9b5ea 100%)!important}
+html[data-ora=mattino] .open{background:radial-gradient(ellipse 110% 45% at 50% 108%,rgba(250,170,120,.6),rgba(250,170,120,0) 70%),linear-gradient(178deg,#e3cdee 0%,#e6c0d6 45%,#eeb49c 100%)!important}
 html[data-ora=sera] .open{background:radial-gradient(ellipse 100% 30% at 50% 108%,rgba(120,90,180,.28),rgba(120,90,180,0) 70%),linear-gradient(178deg,#0d0b1f 0%,#15122d 50%,#1f1a3b 100%)!important}
 /* di giorno l'apertura è chiara: testo scuro */
 html.chiaro .open{color:#2e2338}
@@ -1483,7 +1483,7 @@ const GXF=(()=>{
     g.clearRect(0,0,W,H);g.globalCompositeOperation='source-over';
     /* sacca di notte che sfuma nel cielo */
     const LIGHT=document.documentElement.classList.contains('chiaro'),nr=R*(LIGHT?1.5+.2*b:2.1+.25*b),ng=g.createRadialGradient(cx+ox*.3,cy+oy*.3,0,cx+ox*.3,cy+oy*.3,nr);
-    const SAC=({mattino:['rgba(70,48,130,.92)','rgba(104,78,164,.7)','rgba(170,150,220,.28)','rgba(220,210,245,0)'],giorno:['rgba(96,46,104,.92)','rgba(150,78,120,.7)','rgba(230,150,130,.28)','rgba(250,210,190,0)']})[document.documentElement.dataset.ora]||['rgba(8,10,30,.97)','rgba(14,16,44,.88)','rgba(30,26,64,.5)','rgba(40,34,80,0)'];
+    const SAC=({giorno:['rgba(70,48,130,.92)','rgba(104,78,164,.7)','rgba(170,150,220,.28)','rgba(220,210,245,0)'],mattino:['rgba(96,46,104,.92)','rgba(150,78,120,.7)','rgba(230,150,130,.28)','rgba(250,210,190,0)']})[document.documentElement.dataset.ora]||['rgba(8,10,30,.97)','rgba(14,16,44,.88)','rgba(30,26,64,.5)','rgba(40,34,80,0)'];
     ng.addColorStop(0,SAC[0]);ng.addColorStop(.35,SAC[1]);ng.addColorStop(.62,SAC[2]);ng.addColorStop(1,SAC[3]);g.fillStyle=ng;g.fillRect(0,0,W,H);
     g.globalCompositeOperation='lighter';
     /* stelle lontane con parallasse */

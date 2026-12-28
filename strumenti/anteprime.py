@@ -100,9 +100,9 @@ PALETTE = {
     'r1':      ('#7d3f5f', '#c9786a', '#f0b48a'),
     'r2':      ('#2f3266', '#5a6bb0', '#9fb0e6'),
 }
-# tre toni, come il sito: mattino (lilla chiaro), giorno (lilla aranciato), sera (scuro)
+# tre toni, come il sito: mattino (lilla aranciato), giorno (lilla chiaro), sera (scuro)
 TONI = {
-    'mattino': {
+    'giorno': {
         'parola':  ('#e8def8', '#cfbcee', '#efc4b4'),
         'sezione': ('#e9e0f8', '#cdbcec', '#e2c3e3'),
         'notte':   ('#e9e0f8', '#cdbcec', '#f3d6c6'),
@@ -111,7 +111,7 @@ TONI = {
         'r1':      ('#f8e7e6', '#efcfcf', '#f0c0a8'),
         'r2':      ('#e7eafa', '#d0d6f2', '#bcc6ec'),
     },
-    'giorno': {
+    'mattino': {
         'parola':  ('#f0d9e8', '#e1bbd6', '#eeaa8c'),
         'sezione': ('#f3dde3', '#e4bfd5', '#eeac8e'),
         'notte':   ('#efdcec', '#dcbfdf', '#f3c2a6'),
@@ -162,7 +162,7 @@ def photo_bg(path):
     for x in range(W):
         d.line([(x, 0), (x, H)], fill=int(110 + 125 * max(0, 1 - x / (W * 0.9))))
     if LIGHT():
-        veil = (246, 240, 252) if TONE == 'mattino' else (250, 237, 234)
+        veil = (246, 240, 252) if TONE == 'giorno' else (250, 237, 234)
         shade = Image.new('L', (W, H))
         d = ImageDraw.Draw(shade)
         for x in range(W):
