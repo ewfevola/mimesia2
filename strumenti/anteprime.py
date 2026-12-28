@@ -94,6 +94,8 @@ def wrap(draw, text, fnt, maxw, maxlines):
 PALETTE = {
     'parola':  ('#3b2a5e', '#7a4f86', '#e49a74'),
     'sezione': ('#241a36', '#4c3566', '#d9906e'),
+    'notte':   ('#0f0d1f', '#2a2050', '#8f5f9e'),
+    'lettera': ('#4a2c4f', '#9a5a6e', '#f0b48a'),
     'r0':      ('#4b3470', '#8e6bb8', '#c79bd6'),
     'r1':      ('#7d3f5f', '#c9786a', '#f0b48a'),
     'r2':      ('#2f3266', '#5a6bb0', '#9fb0e6'),
@@ -153,7 +155,31 @@ def logo():
 def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
     img = photo_bg(photo) if photo else gradient(PALETTE[pal])
     d = ImageDraw.Draw(img)
-    x0, maxw = 80, (700 if photo else 1040)
+    if pal == 'lettera':  # una busta, a destra
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+        o = ImageDraw.Draw(ov)
+        bx, by, bw, bh = 850, 250, 270, 180
+        o.rounded_rectangle((bx, by, bx + bw, by + bh), 18, fill=(255, 246, 236, 235))
+        o.polygon([(bx, by + 8), (bx + bw / 2, by + bh * 0.58), (bx + bw, by + 8)], fill=(246, 222, 206, 255))
+        o.line([(bx + 6, by + 10), (bx + bw / 2, by + bh * 0.58), (bx + bw - 6, by + 10)], fill=(222, 180, 160, 255), width=3)
+        o.ellipse((bx + bw / 2 - 24, by + bh * 0.58 - 24, bx + bw / 2 + 24, by + bh * 0.58 + 24), fill=(214, 108, 86, 255))
+        ov = ov.rotate(-6, resample=Image.BICUBIC, center=(bx + bw / 2, by + bh / 2))
+        img.paste(ov, (0, 0), ov)
+        d = ImageDraw.Draw(img)
+    if pal == 'notte':  # cielo stellato
+        import random
+        rnd = random.Random(7)
+        for _ in range(260):
+            x, y, r = rnd.random() * W, rnd.random() * H, rnd.choice((0.8, 1, 1.2, 1.6, 2.2))
+            a = rnd.randint(120, 255)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255) if a > 200 else (a, a, min(255, a + 20)))
+        glow = Image.new('L', (W, H), 0)
+        ImageDraw.Draw(glow).ellipse((W * 0.76, H * 0.12, W * 0.9, H * 0.4), fill=200)
+        glow = glow.filter(ImageFilter.GaussianBlur(34))
+        img = Image.composite(Image.new('RGB', (W, H), (255, 214, 170)), img, glow)
+        d = ImageDraw.Draw(img)
+        d.ellipse((W * 0.822, H * 0.245, W * 0.838, H * 0.275), fill=(255, 246, 232))
+    x0, maxw = 80, (700 if photo else 740 if pal == 'lettera' else 820 if pal == 'notte' else 1040)
     # intestazione
     lg = logo()
     if lg:
@@ -165,7 +191,12 @@ def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
     d.text((x0 + 90, 114), 'Psicologia e Psicoterapia · Cinisi', font=font('sans', 20, 500), fill=(255, 236, 222))
     # misura del titolo: la più grande che ci sta
     tf, lines = None, []
-    for size in (118, 104, 92, 80, 70, 60, 52):
+    for size in (118, 104, 96):   # su una riga sola, se ci sta
+        tf = font('serif-i' if italic else 'serif', size, 400)
+        if d.textlength(title, font=tf) <= maxw:
+            lines = [title]
+            break
+    for size in (() if lines else (118, 104, 92, 80, 70, 60, 52)):
         tf = font('serif-i' if italic else 'serif', size, 400)
         lines = wrap(d, title, tf, maxw, 2 if size > 80 else 3)
         if not lines[-1].endswith('…') or size == 52:
@@ -175,9 +206,13 @@ def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
     subl = wrap(d, sub, sf, maxw, 3) if sub else []
     block = (44 if label else 0) + lh * len(lines) + ((14 + 42 * len(subl)) if subl else 0)
     top, bottom = 180, H - 56
+    cut = False
     while subl and block > bottom - top:
         subl = subl[:-1]
         block -= 42
+        cut = True
+    if cut and subl:
+        subl[-1] = subl[-1].rstrip(',;:.') + '…'
     y = max(top, top + (bottom - top - block) // 2)
     if label:
         d.text((x0, y), label.upper(), font=font('sans', 22, 700), fill=(255, 214, 180))
@@ -331,6 +366,26 @@ def main():
         ('studio', stu.get('etichetta') or 'vivere è ospitare', stu.get('titolo') or 'Lo studio', stu.get('testo'), foto_stu),
         ('contatti', con.get('etichetta') or 'quando vuoi', con.get('titolo') or 'Vieni a trovarci', con.get('indirizzo') or con.get('testo'), 'img/ingresso.jpg'),
     ]
+    # Lascia andare un pensiero
+    LA = load('home').get('lascia') or {}
+    card(os.path.join(ROOT, 'img/condividi', 'lascia-andare.jpg'), LA.get('etichetta') or 'un minuto di leggerezza',
+         LA.get('titolo') or 'Lascia andare un pensiero',
+         'Scrivilo, poi guardalo allontanarsi tra le stelle.', pal='notte')
+    page('lascia-andare', (LA.get('titolo') or 'Lascia andare un pensiero') + ' · Studio MiMesia',
+         'Un minuto di leggerezza: scrivi ciò che ti pesa e guardalo allontanarsi tra le stelle mentre respiri. Nessuno lo leggerà: non viene salvato né inviato.',
+         'img/condividi/lascia-andare.jpg', '../?lascia=1')
+    made.append('lascia-andare')
+
+    # Scrivi a te, per dopo
+    LT = dia.get('lettera') or {}
+    card(os.path.join(ROOT, 'img/condividi', 'lettera.jpg'), LT.get('etichetta') or 'una lettera nel tempo',
+         LT.get('titolo') or 'Scrivi a te, per dopo',
+         'Una lettera alla persona che sarai, nel giorno che scegli.', pal='lettera')
+    page('lettera', (LT.get('titolo') or 'Scrivi a te, per dopo') + ' · Studio MiMesia',
+         'Scrivi una lettera alla persona che sarai tra qualche mese e scegli quando riceverla: quel giorno il tuo calendario te la restituirà. Il sito non la legge e non la conserva.',
+         'img/condividi/lettera.jpg', '../?vai=lettera&lettera=1')
+    made.append('lettera')
+
     for sid, label, title, text, ph in SEZ:
         name = 'pagina-' + sid
         card(os.path.join(ROOT, 'img/condividi', name + '.jpg'), label, title, plain(text, 120), pal='sezione', photo=img_of(ph))

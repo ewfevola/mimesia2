@@ -78,6 +78,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .la-sh:hover{background:rgba(255,255,255,.14)}
 #la-end .la-sh{margin-top:4px}
 </style>
+<style id="lt-share-css">
+#lt-done .lt-sh2{margin-top:14px}
+</style>
 <style id="chiaro-auto">
 /* versione chiara (alba, mattino, giorno): generata da tools/chiaro.py */
 html.chiaro[data-theme]{color-scheme:light!important}
@@ -91,6 +94,7 @@ html.chiaro[data-theme] .il-alba{background:linear-gradient(180deg,#f6eef8,#f9e6
 html.chiaro[data-theme] .il-terra{background:linear-gradient(180deg,#eef4ee,#e4efe6)}
 html.chiaro[data-theme] .il q{color:#2e2338}
 html.chiaro[data-theme] .il cite{color:#8a6a5a}
+html.chiaro #lt-ov .la-sh{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
 
 </style>
 <style id="cielo-sezioni">
@@ -536,7 +540,7 @@ ha un centro</div></div>
     <p class="hand" data-k="diario.lettera.etichetta">una lettera nel tempo</p>
     <h2 data-k="diario.lettera.titolo">Scrivi a te, per dopo</h2>
     <p class="soft" data-k="diario.lettera.testo">Scrivi una lettera alla persona che sarai tra qualche mese e scegli quando riceverla. Quel giorno, il tuo telefono te la restituirà. Lo studio non la legge e il sito non la conserva: viaggia soltanto verso il tuo calendario.</p>
-    <button class="btn" id="lt-open" type="button" data-k="diario.lettera.pulsante">Scrivi la tua lettera</button>
+    <div class="la-cta"><button class="btn" id="lt-open" type="button" data-k="diario.lettera.pulsante">Scrivi la tua lettera</button><button class="la-sh" id="lt-share" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Condividi</button></div>
   </div>
   <div class="lt-env" aria-hidden="true"><div class="lt-paper"><i></i><i></i><i></i><i></i></div><div class="lt-front"></div><div class="lt-flap"></div><img class="lt-seal" src="img/logo-brain.png" alt=""></div>
 </div></section>
@@ -949,6 +953,7 @@ main,footer{transition:opacity .35s ease}
         <a class="btn line" id="lt-g" target="_blank" rel="noopener">Google Calendar</a>
       </div>
       <button class="lt-copy" id="lt-copy" type="button">Scarica una copia della lettera</button>
+      <button class="la-sh lt-sh2" id="lt-share2" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Fallo provare a qualcuno</button>
       <p class="lt-ok" id="lt-ok" aria-live="polite"></p>
     </div>
   </div>
@@ -1296,7 +1301,7 @@ html[data-ora=notte] .ora-line::before,html[data-ora=sera] .ora-line::before{bac
 </style>
 <script>
 /* ===== Contenuti modificabili da Pages CMS (cartella data/) ===== */
-const ARRIVO=(()=>{try{const q=new URLSearchParams(location.search);return (q.get('da')||q.get('m'))?q:null}catch(e){return null}})();window.ARRIVO=ARRIVO;
+const ARRIVO=(()=>{try{const q=new URLSearchParams(location.search);return (q.get('da')||q.get('m'))?q:null}catch(e){return null}})();window.ARRIVO=ARRIVO;window.Q0=new URLSearchParams(location.search);
 const SITE={};
 const escH=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getK=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
@@ -1966,7 +1971,12 @@ sel('07:30');
    $('lt-date').textContent=(C.luogo?C.luogo+', ':'')+fmt(new Date());custom='';day.value='';day.classList.remove('on');months=6;when.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==='6'))};
  const open=()=>{reset();ov.hidden=false;document.body.classList.add('lock');ov.scrollTop=0;setTimeout(()=>ta.focus(),300);window.gcHit&&gcHit('lettera-apre','Lettera: aperta',true)};
  const close=()=>{ov.hidden=true;document.body.classList.remove('lock');ta.value='';text=''};
- $('lt-open').addEventListener('click',open);$('lt-close').addEventListener('click',close);
+ $('lt-open').addEventListener('click',open);
+  const shareLt=()=>{window.gcHit&&gcHit('lettera-condivide','Lettera: condivisa',true);if(window.mmShare)mmShare('Scrivi a te, per dopo','lettera','vai=lettera&lettera=1')};
+  $('lt-share').addEventListener('click',shareLt);$('lt-share2').addEventListener('click',shareLt);
+  /* arrivo da un link condiviso: ?lettera=1 apre subito il foglio */
+  if(window.Q0&&Q0.get('lettera')){window.gcHit&&gcHit('lettera-arrivo','Lettera: arrivo da link',true);setTimeout(()=>{try{open()}catch(e){}},900)}
+$('lt-close').addEventListener('click',close);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});addEventListener('hashchange',()=>{if(!ov.hidden)close()});
  ta.addEventListener('input',()=>{n.textContent=ta.value.length;seal.disabled=!ta.value.trim()});
  when.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;months=+b.dataset.m;custom='';day.value='';day.classList.remove('on');when.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
