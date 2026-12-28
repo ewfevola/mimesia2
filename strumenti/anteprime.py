@@ -408,7 +408,7 @@ def build():
         ('pratiche', pra.get('etichetta') or 'cinque minuti per tornare a te', pra.get('titolo') or 'Pratiche guidate', pra.get('testo'), 'img/respiro.jpg'),
         ('diario', dia_p.get('etichetta') or 'pensieri lungo il cammino', dia_p.get('titolo') or 'Diario', dia_p.get('testo'), None),
         ('chi-sono', chi.get('etichetta') or 'benvenuta, benvenuto', chi.get('nome') or 'Dott.ssa Caterina Vitale', chi.get('ruolo') or 'Psicologa e Psicoterapeuta', foto_chi),
-        ('studio', stu.get('etichetta') or 'vivere è ospitare', stu.get('titolo') or 'Lo studio', stu.get('testo'), foto_stu),
+        ('studio', stu.get('galleria_etichetta') or 'da vedere, prima di venire', stu.get('galleria_titolo') or 'Galleria', stu.get('galleria_testo') or 'Lo studio, i laboratori, i momenti condivisi: uno sguardo dentro MiMesia.', foto_stu),
         ('contatti', con.get('etichetta') or 'quando vuoi', con.get('titolo') or 'Vieni a trovarci', con.get('indirizzo') or con.get('testo'), 'img/ingresso.jpg'),
     ]
     # Lascia andare un pensiero
