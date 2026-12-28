@@ -100,6 +100,32 @@ PALETTE = {
     'r1':      ('#7d3f5f', '#c9786a', '#f0b48a'),
     'r2':      ('#2f3266', '#5a6bb0', '#9fb0e6'),
 }
+# tre toni, come il sito: mattino (lilla chiaro), giorno (lilla aranciato), sera (scuro)
+TONI = {
+    'mattino': {
+        'parola':  ('#e8def8', '#cfbcee', '#efc4b4'),
+        'sezione': ('#e9e0f8', '#cdbcec', '#e2c3e3'),
+        'notte':   ('#e9e0f8', '#cdbcec', '#f3d6c6'),
+        'lettera': ('#f3e8f6', '#e3cfe9', '#f2c6ae'),
+        'r0':      ('#eee5fa', '#d6c5f1', '#c9b2ea'),
+        'r1':      ('#f8e7e6', '#efcfcf', '#f0c0a8'),
+        'r2':      ('#e7eafa', '#d0d6f2', '#bcc6ec'),
+    },
+    'giorno': {
+        'parola':  ('#f0d9e8', '#e1bbd6', '#eeaa8c'),
+        'sezione': ('#f3dde3', '#e4bfd5', '#eeac8e'),
+        'notte':   ('#efdcec', '#dcbfdf', '#f3c2a6'),
+        'lettera': ('#f7e2e2', '#ecc8cf', '#f1b292'),
+        'r0':      ('#efe0f5', '#dcc4ec', '#e8b9c8'),
+        'r1':      ('#f9e1da', '#f1c6b8', '#efae90'),
+        'r2':      ('#e8e3f5', '#d3cbec', '#e6bfc4'),
+    },
+}
+TONE = None  # tono in uso durante la generazione
+LIGHT = lambda: TONE in TONI
+def pal_of(name):
+    return (TONI[TONE] if LIGHT() else PALETTE)[name]
+INK = (46, 35, 56)
 
 
 def hexrgb(h):
@@ -135,6 +161,13 @@ def photo_bg(path):
     d = ImageDraw.Draw(shade)
     for x in range(W):
         d.line([(x, 0), (x, H)], fill=int(110 + 125 * max(0, 1 - x / (W * 0.9))))
+    if LIGHT():
+        veil = (246, 240, 252) if TONE == 'mattino' else (250, 237, 234)
+        shade = Image.new('L', (W, H))
+        d = ImageDraw.Draw(shade)
+        for x in range(W):
+            d.line([(x, 0), (x, H)], fill=int(120 + 120 * max(0, 1 - x / (W * 0.9))))
+        return Image.composite(Image.new('RGB', (W, H), veil), im, shade)
     return Image.composite(Image.new('RGB', (W, H), (26, 20, 36)), im, shade)
 
 
@@ -153,7 +186,9 @@ def logo():
 
 
 def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
-    img = photo_bg(photo) if photo else gradient(PALETTE[pal])
+    if TONE:
+        out = out.replace('.jpg', '-' + TONE + '.jpg')
+    img = photo_bg(photo) if photo else gradient(pal_of(pal))
     d = ImageDraw.Draw(img)
     if pal == 'lettera':  # una busta, a destra
         ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
@@ -172,7 +207,7 @@ def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
         for _ in range(260):
             x, y, r = rnd.random() * W, rnd.random() * H, rnd.choice((0.8, 1, 1.2, 1.6, 2.2))
             a = rnd.randint(120, 255)
-            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255) if a > 200 else (a, a, min(255, a + 20)))
+            d.ellipse((x - r, y - r, x + r, y + r), fill=((150, 120, 200) if LIGHT() else (255, 255, 255) if a > 200 else (a, a, min(255, a + 20))))
         glow = Image.new('L', (W, H), 0)
         ImageDraw.Draw(glow).ellipse((W * 0.76, H * 0.12, W * 0.9, H * 0.4), fill=200)
         glow = glow.filter(ImageFilter.GaussianBlur(34))
@@ -187,8 +222,8 @@ def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
         ImageDraw.Draw(disc).ellipse((0, 0, 69, 69), fill=(255, 255, 255, 235))
         disc.alpha_composite(lg, ((70 - lg.width) // 2, (70 - lg.height) // 2))
         img.paste(disc, (x0, 64), disc)
-    d.text((x0 + 88, 76), 'Studio MiMesia', font=font('serif', 34, 500, 36), fill=(255, 255, 255))
-    d.text((x0 + 90, 114), 'Psicologia e Psicoterapia · Cinisi', font=font('sans', 20, 500), fill=(255, 236, 222))
+    d.text((x0 + 88, 76), 'Studio MiMesia', font=font('serif', 34, 500, 36), fill=INK if LIGHT() else (255, 255, 255))
+    d.text((x0 + 90, 114), 'Psicologia e Psicoterapia · Cinisi', font=font('sans', 20, 500), fill=(106, 93, 117) if LIGHT() else (255, 236, 222))
     # misura del titolo: la più grande che ci sta
     tf, lines = None, []
     for size in (118, 104, 96):   # su una riga sola, se ci sta
@@ -215,20 +250,22 @@ def card(out, label, title, sub='', pal='sezione', italic=False, photo=None):
         subl[-1] = subl[-1].rstrip(',;:.') + '…'
     y = max(top, top + (bottom - top - block) // 2)
     if label:
-        d.text((x0, y), label.upper(), font=font('sans', 22, 700), fill=(255, 214, 180))
+        d.text((x0, y), label.upper(), font=font('sans', 22, 700), fill=(176, 86, 46) if LIGHT() else (255, 214, 180))
         y += 44
     for ln in lines:
-        d.text((x0 - 4, y), ln, font=tf, fill=(255, 255, 255))
+        d.text((x0 - 4, y), ln, font=tf, fill=INK if LIGHT() else (255, 255, 255))
         y += lh
     if subl:
         y += 14
         for ln in subl:
-            d.text((x0, y), ln, font=sf, fill=(255, 244, 236))
+            d.text((x0, y), ln, font=sf, fill=(70, 58, 87) if LIGHT() else (255, 244, 236))
             y += 42
     img.save(out, 'JPEG', quality=86, optimize=True, progressive=True)
 
 
 def fit_photo(src, out):
+    if TONE:
+        out = out.replace('.jpg', '-' + TONE + '.jpg')
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
     ImageOps.fit(im, (W, H), Image.LANCZOS).save(out, 'JPEG', quality=86, optimize=True, progressive=True)
 
@@ -238,6 +275,10 @@ E = lambda s: html.escape(str(s or ''), quote=True)
 
 
 def page(name, title, desc, image, target, kind='website'):
+    if TONE:
+        name = name + '-' + TONE
+        image = image.replace('.jpg', '-' + TONE + '.jpg')
+        target = target + ('&' if '?' in target else '?') + 'ora=' + TONE
     url = BASE + 'p/' + name + '.html'
     img = BASE + image
     doc = f'''<!DOCTYPE html>
@@ -278,7 +319,7 @@ def page(name, title, desc, image, target, kind='website'):
         f.write(doc)
 
 
-def main():
+def build():
     os.makedirs(os.path.join(ROOT, 'p'), exist_ok=True)
     os.makedirs(os.path.join(ROOT, 'img', 'condividi'), exist_ok=True)
     A = load('approfondimenti')
@@ -353,7 +394,11 @@ def main():
         if isinstance(f, dict) and img_of(f.get('immagine')):
             foto_stu = f.get('immagine')
             break
+    HOME = load('home')
     SEZ = [
+        ('home', (HOME.get('studio') or 'Studio di Psicologia e Psicoterapia').replace('\n', ' '),
+         ((HOME.get('titolo') or 'Prima di tutto,') + ' ' + (HOME.get('titolo_corsivo') or 'respira.')).replace('\n', ' '),
+         HOME.get('testo') or 'Ogni incontro, qui, comincia dal respiro.', None),
         ('approfondimenti', 'Approfondimenti', P.get('titolo') or 'Le stanze', P.get('testo'), None),
         ('dizionario', 'Una parola alla settimana', DIC.get('titolo') or 'Il dizionario delle cose che sentiamo', DIC.get('testo'), None),
         ('domande', DQ.get('etichetta') or 'senza nome, senza giudizio', DQ.get('titolo') or 'Le domande che non osi fare',
@@ -393,9 +438,18 @@ def main():
              'img/condividi/' + name + '.jpg', '../?vai=' + sid)
         made.append(name)
 
+    return made
+
+
+def main():
+    global TONE
+    allm = []
+    for t in (None, 'mattino', 'giorno', 'sera'):
+        TONE = t
+        allm += [m + ('-' + t if t else '') for m in build()]
     with open(os.path.join(ROOT, 'p', 'elenco.json'), 'w', encoding='utf-8') as f:
-        json.dump(sorted(made), f)
-    print('Anteprime create:', len(made), '·', BASE)
+        json.dump(sorted(allm), f)
+    print('Anteprime create:', len(allm), '·', BASE)
 
 
 if __name__ == '__main__':

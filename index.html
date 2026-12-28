@@ -1346,7 +1346,8 @@ const syncURL=()=>{try{const L=window.__last;if(!L||L.id==='area-riservata')retu
   else if(id==='lascia'){name='lascia-andare';q.set('vai','lascia')}
   else if(v!=='home'){if(PV[v])name='pagina-'+v;q.set('vai',id===v||!el?v:id)}
   else if(el&&id!=='home'&&id!=='non-contarmi'&&id!=='contami')q.set('vai',id);
-  const u=name&&PL.includes(name)?window.__BP+'p/'+name+'.html':window.__BP+(q.toString()?'?'+q.toString():'');
+  const t=window.TONO?TONO():'',nt=name&&t&&PL.includes(name+'-'+t)?name+'-'+t:name;
+  const u=nt&&PL.includes(nt)?window.__BP+'p/'+nt+'.html':window.__BP+(q.toString()?'?'+q.toString():'');
   if(u!==location.pathname+location.search)history.replaceState(null,'',u)}catch(e){}};
 window.__resync=syncURL;
 const route=()=>{
@@ -2005,7 +2006,7 @@ try{const ST=SITE.sito||{};
  const ttl=k=>{const h=document.querySelector('.pr[data-p="'+k+'"] h3');return h?h.textContent.trim():k};
  let cur={kind:'respiro',k:''};
  const pv=()=>{const da=$('ms-da').value.trim()||'Qualcuno';$('ms-pv').textContent=da+(cur.kind==='respiro'?' ti ha mandato un respiro':' ti ha mandato una pratica: '+ttl(cur.k))};
- const link=withMsg=>{const u=new URL(cur.kind==='respiro'?'p/un-respiro.html':'p/'+cur.k+'.html',base());if(withMsg){const da=$('ms-da').value.trim(),m=$('ms-m').value.trim();if(da)u.searchParams.set('da',da);if(m)u.searchParams.set('m',m)}return u.toString()};
+ const link=withMsg=>{const u=new URL(cur.kind==='respiro'?'p/un-respiro.html':'p/'+cur.k+'.html',base());if(withMsg){const da=$('ms-da').value.trim(),m=$('ms-m').value.trim();if(da)u.searchParams.set('da',da);if(m)u.searchParams.set('m',m)}const t=window.TONO&&TONO();if(t)u.searchParams.set('ora',t);return u.toString()};
  const send=withMsg=>{const u=link(withMsg),da=$('ms-da').value.trim();try{if(da)localStorage.setItem('ms-da',da)}catch(e){}
    const title=cur.kind==='respiro'?'Un respiro per te · Studio MiMesia':ttl(cur.k)+' · Studio MiMesia';
    const text=withMsg?(da||'Qualcuno')+(cur.kind==='respiro'?' ti ha mandato un respiro 🌙':' ti ha mandato una pratica: '+ttl(cur.k)):(cur.kind==='respiro'?'Un respiro per te.':ttl(cur.k)+': una pratica guidata di 5 minuti.');
@@ -2203,6 +2204,7 @@ try{const ST=SITE.sito||{};
 });
 </script>
 <script id="condividi-js">
+window.TONO=()=>{const o=document.documentElement.dataset.ora;return /^(mattino|giorno|sera)$/.test(o||'')?o:''};
 /* Condivisione con anteprima: usa p/<nome>.html (creata su GitHub da strumenti/anteprime.py) se esiste */
 (function(){
  const base=()=>window.__BASE;
@@ -2210,7 +2212,8 @@ try{const ST=SITE.sito||{};
  list();
  const toast=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
  window.mmShare=async(title,name,fallbackQ)=>{
-   const L=await list();const u=name&&Array.isArray(L)&&L.includes(name)?base()+'p/'+name+'.html':base()+(fallbackQ?'?'+fallbackQ:'');
+   const L=await list(),t=(window.TONO&&TONO())||'',nt=name&&t&&L.includes(name+'-'+t)?name+'-'+t:name;
+   const u=nt&&Array.isArray(L)&&L.includes(nt)?base()+'p/'+nt+'.html':base()+(fallbackQ?'?'+fallbackQ+(t?'&ora='+t:''):(t?'?ora='+t:''));
    const d={title:title+' · Studio MiMesia',url:u};
    if(navigator.share){try{await navigator.share(d)}catch(e){}return}
    if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(u);toast('Link copiato, incollalo dove vuoi');return}catch(e){}}
@@ -2224,7 +2227,7 @@ try{const ST=SITE.sito||{};
      return mmShare(t.trim(),m[1]+'-'+m[2],({articolo:'leggi',parola:'parola',stanza:'stanza'})[m[1]]+'='+m[2])}
    if(view==='dizionario'&&h==='domande')return mmShare('Le domande che non osi fare','pagina-domande','vai=domande');
    if(VIEWS[view]){const t=(v.querySelector('h1,h2')||{}).textContent||'Studio MiMesia';return mmShare(t.trim(),'pagina-'+VIEWS[view],'vai='+view)}
-   return mmShare('Studio di Psicologia e Psicoterapia a Cinisi','', '')};
+   return mmShare('Studio di Psicologia e Psicoterapia a Cinisi','pagina-home', '')};
  document.addEventListener('click',e=>{if(e.target.closest('#share-page'))mmSharePage()});
 })();
 </script>
