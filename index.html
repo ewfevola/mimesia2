@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script id="base-sito">/* indirizzo della cartella del sito: resta fisso anche quando la barra mostra p/....html */(function(){var B=location.href.split(/[?#]/)[0].replace(/[^/]*$/,"");window.__BASE=B;window.__BP=new URL(B).pathname;var b=document.createElement("base");b.href=B;document.head.appendChild(b);var R=document.documentElement,Q=new URLSearchParams(location.search);window.__arrDone=function(){if(!R.classList.contains("arr"))return;R.classList.add("arr-off");setTimeout(function(){R.classList.remove("arr","arr-off")},380)};if(["lascia","lettera","leggi","parola","stanza","pratica","vai"].some(function(k){return Q.has(k)})&&!Q.has("da")&&!Q.has("m")){R.classList.add("arr");window.__ARR={lascia:Q.has("lascia"),lettera:Q.has("lettera"),art:Q.has("leggi")||Q.has("parola")||Q.has("stanza"),pratica:Q.has("pratica")};setTimeout(window.__arrDone,3000)}})();</script>
-<style id="arrivo-css">html.arr::before{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--bg,#1a1424);transition:opacity .35s ease;pointer-events:none}html.arr-off::before{opacity:0}</style>
+<style id="arrivo-css">html.arr:not(.arr-off) body{visibility:hidden}html.arr{background:var(--bg,#1a1424)}html.arr::before{content:"";position:fixed;inset:0;z-index:2147483000;background:var(--bg,#1a1424);transition:opacity .35s ease;pointer-events:none}html.arr-off::before{opacity:0}</style>
 
 <meta name="theme-color" content="#1a1424">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -629,9 +629,9 @@ ha un centro</div></div>
   <h1 data-k="pratiche.titolo">Pratiche guidate</h1>
   <p class="soft" style="max-width:38em" data-k="pratiche.testo">Piccoli rituali da portare nella giornata. Trova un posto tranquillo, metti le cuffie se puoi, e lasciati accompagnare dalle immagini, dalle parole e dalla musica.</p>
   <div class="prs">
-    <button class="pr" data-p="respiro"><video data-kv="pratiche.respiro.video" src="video/respiro.mp4" poster="img/respiro.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur" data-k="pratiche.respiro.durata">5 minuti</span><h3 data-k="pratiche.respiro.titolo">Respiro</h3><p data-k="pratiche.respiro.descrizione">Inspira, trattieni, lascia andare: il ritmo lento che riporta al centro.</p></button>
-    <button class="pr" data-p="radicamento"><video data-kv="pratiche.radicamento.video" src="video/radicamento.mp4" poster="img/radicamento.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur" data-k="pratiche.radicamento.durata">5 minuti</span><h3 data-k="pratiche.radicamento.titolo">Radicamento</h3><p data-k="pratiche.radicamento.descrizione">Sentire i piedi, il peso, la terra: tornare nel corpo e nel qui e ora.</p></button>
-    <button class="pr" data-p="rilassamento"><video data-kv="pratiche.rilassamento.video" src="video/bosco.mp4" poster="img/bosco.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="dur" data-k="pratiche.rilassamento.durata">5 minuti</span><h3 data-k="pratiche.rilassamento.titolo">Rilassamento</h3><p data-k="pratiche.rilassamento.descrizione">Un viaggio lento nel corpo, dalla testa ai piedi, per sciogliere ciò che è teso.</p></button>
+    <button class="pr" data-p="respiro"><video data-kv="pratiche.respiro.video" data-src="video/respiro.mp4" poster="img/respiro.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dur" data-k="pratiche.respiro.durata">5 minuti</span><h3 data-k="pratiche.respiro.titolo">Respiro</h3><p data-k="pratiche.respiro.descrizione">Inspira, trattieni, lascia andare: il ritmo lento che riporta al centro.</p></button>
+    <button class="pr" data-p="radicamento"><video data-kv="pratiche.radicamento.video" data-src="video/radicamento.mp4" poster="img/radicamento.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dur" data-k="pratiche.radicamento.durata">5 minuti</span><h3 data-k="pratiche.radicamento.titolo">Radicamento</h3><p data-k="pratiche.radicamento.descrizione">Sentire i piedi, il peso, la terra: tornare nel corpo e nel qui e ora.</p></button>
+    <button class="pr" data-p="rilassamento"><video data-kv="pratiche.rilassamento.video" data-src="video/bosco.mp4" poster="img/bosco.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="dur" data-k="pratiche.rilassamento.durata">5 minuti</span><h3 data-k="pratiche.rilassamento.titolo">Rilassamento</h3><p data-k="pratiche.rilassamento.descrizione">Un viaggio lento nel corpo, dalla testa ai piedi, per sciogliere ciò che è teso.</p></button>
   </div>
 </div></section>
 </div>
@@ -1324,7 +1324,7 @@ const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).m
 const applyCMS=()=>{
   document.querySelectorAll('[data-k]').forEach(el=>{const v=getK(SITE,el.dataset.k);if(typeof v==='string')el.textContent=v});
   document.querySelectorAll('[data-ki]').forEach(el=>{const v=getK(SITE,el.dataset.ki);if(typeof v==='string'&&v.trim())el.src=v.trim().replace(/^\//,'')});
-  document.querySelectorAll('[data-kv]').forEach(el=>{const v=getK(SITE,el.dataset.kv);if(typeof v==='string'&&v.trim()&&el.getAttribute('src')!==v.trim()){el.removeAttribute('poster');el.src=v.trim().replace(/^\//,'')}});
+  document.querySelectorAll('[data-kv]').forEach(el=>{const v=getK(SITE,el.dataset.kv);if(typeof v!=='string'||!v.trim())return;const u=v.trim().replace(/^\//,'');if(el.tagName==='VIDEO'&&!el.getAttribute('src')){if(el.dataset.src!==u){el.removeAttribute('poster');el.dataset.src=u}return}if(el.getAttribute('src')!==v.trim()){el.removeAttribute('poster');el.src=u}});
   document.querySelectorAll('[data-kl]').forEach(el=>{const v=getK(SITE,el.dataset.kl);if(Array.isArray(v))el.innerHTML=v.filter(Boolean).map(t=>`<span>${escH(t)}</span>`).join('')});
   document.querySelectorAll('[data-kmd]').forEach(el=>{const v=getK(SITE,el.dataset.kmd);if(typeof v==='string'&&v.trim())el.innerHTML=v.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>b.startsWith('## ')?`<h2>${escH(b.slice(3))}</h2>`:`<p>${escH(b)}</p>`).join('')});
   const C=SITE.chisono||{};
@@ -1637,6 +1637,10 @@ const drawEvs=list=>{
 drawEvs(E0);
 fetch('data/incontri.json?t='+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const l=(j&&j.incontri)||[];if(Array.isArray(l))drawEvs(l)}).catch(()=>{if(SHEET_URL){fetch(SHEET_URL+(SHEET_URL.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const l=csv(t);if(l.length)drawEvs(l)}).catch(()=>{})}});
 
+
+/* video delle schede pratiche: partono solo quando la scheda è sullo schermo (il sito resta leggero) */
+{const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;v.play&&v.play().catch(()=>{})}else if(v.getAttribute('src'))v.pause()}),{rootMargin:'150px'}):null;
+ document.querySelectorAll('.pr video[data-src]').forEach(v=>{if(io)io.observe(v);else{v.src=v.dataset.src}})}
 /* Galleria: lo studio + altri album (laboratori, incontri…), modificabili da Pages CMS */
 {const ST=SITE.studio||{},IMGP=f=>{f=String(f||'').trim().replace(/^\//,'');return /[\/.]/.test(f)?f:'img/'+f+'.jpg'};
  const studioFoto=(Array.isArray(ST.foto)&&ST.foto.length?ST.foto.filter(f=>f&&f.immagine).map(f=>({src:IMGP(f.immagine),alt:f.descrizione||''})):
@@ -1760,7 +1764,7 @@ const close=()=>{run=false;clearInterval(tk);pp.textContent='Riprendi';pv.pause(
   fadeOut(()=>{if(pl.classList.contains('show'))return;pa.pause();pb.pause();[pa,pb,pv].forEach(x=>{x.removeAttribute('src');x.load()});
     if(pac)setTimeout(()=>{if(!pl.classList.contains('show'))pac.suspend().catch(()=>{})},250)})};
 let vi=0;pv.addEventListener('ended',()=>{const V=P[cur].vids;if(V.length>1){vi=(vi+1)%V.length;pv.src=vurl(V[vi]);pv.play().catch(()=>{})}});
-addEventListener('hashchange',()=>{if((window.__h!=null?window.__h:location.hash)==='#pratiche')prefetch()});if((window.__h!=null?window.__h:location.hash)==='#pratiche')prefetch();setTimeout(prefetch,6000);
+addEventListener('hashchange',()=>{if((window.__h!=null?window.__h:location.hash)==='#pratiche')prefetch()});if((window.__h!=null?window.__h:location.hash)==='#pratiche')prefetch();
 vm.addEventListener('input',vol);va.addEventListener('input',vol);
 document.querySelectorAll('.pr').forEach(b=>b.addEventListener('click',()=>open(b.dataset.p)));
 /* Condividi: link a una pagina con anteprima (p/NOME.html) che apre la pratica */
