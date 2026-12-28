@@ -2,6 +2,8 @@
 <html lang="it" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<script id="base-sito">/* indirizzo della cartella del sito: resta fisso anche quando la barra mostra p/....html */(function(){var B=location.href.split(/[?#]/)[0].replace(/[^/]*$/,"");window.__BASE=B;window.__BP=new URL(B).pathname;var b=document.createElement("base");b.href=B;document.head.appendChild(b)})();</script>
+
 <meta name="theme-color" content="#1a1424">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -169,7 +171,7 @@ nav a:hover{color:var(--candle)}
 <main>
 <!-- ============ HOME ============ -->
 <div data-view="home" class="journey">
-<svg class="thread" id="thread" aria-hidden="true"><defs><linearGradient id="thrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3a8"/><stop offset=".5" stop-color="#e9a07a"/><stop offset="1" stop-color="#9cc3a6"/></linearGradient></defs><path id="thrP" fill="none" stroke="url(#thrG)" stroke-width="2" stroke-linecap="round"/><circle id="thrDot" r="5" fill="#ffe2c4"/></svg>
+<svg class="thread" id="thread" aria-hidden="true"><defs><linearGradient id="thrG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3a8"/><stop offset=".5" stop-color="#e9a07a"/><stop offset="1" stop-color="#9cc3a6"/></linearGradient></defs><path id="thrP" fill="none" stroke="url(#thrG) #e9a07a" stroke-width="2" stroke-linecap="round"/><circle id="thrDot" r="5" fill="#ffe2c4"/></svg>
 
 <style>
 .open{color:#fff;position:relative;overflow:hidden;background:radial-gradient(ellipse 55% 60% at 74% 45%,rgba(226,200,255,.55),rgba(226,200,255,0) 70%),radial-gradient(ellipse 70% 60% at 10% 105%,rgba(242,120,43,.16),rgba(242,120,43,0) 65%),radial-gradient(ellipse 60% 50% at 15% 0%,rgba(150,120,230,.35),rgba(150,120,230,0) 70%),linear-gradient(165deg,#7a54b3 0%,#64409a 50%,#4c2b7a 100%)}
@@ -1335,6 +1337,18 @@ try{const C=SITE.contatti||{},fix=u=>{u=String(u||'').trim();if(!u)return'';if(!
 {
 /* Pagine */
 const views=[...document.querySelectorAll('[data-view]')],links=[...document.querySelectorAll('#nav a')],nav=document.getElementById('nav'),menu=document.getElementById('menu');
+const PV={laboratori:1,pratiche:1,diario:1,'chi-sono':1,approfondimenti:1,dizionario:1,letture:1,studio:1,contatti:1};
+const syncURL=()=>{try{const L=window.__last;if(!L||L.id==='area-riservata')return;const {id,v,el}=L,PL=window.__PL||[];
+  let name='',q=new URLSearchParams(),m;
+  if(m=id.match(/^(articolo|parola|stanza)-(.+)$/)){name=id;q.set(({articolo:'leggi',parola:'parola',stanza:'stanza'})[m[1]],m[2])}
+  else if(id==='domande'){name='pagina-domande';q.set('vai','domande')}
+  else if(id==='lettera'){name='lettera';q.set('vai','lettera')}
+  else if(id==='lascia'){name='lascia-andare';q.set('vai','lascia')}
+  else if(v!=='home'){if(PV[v])name='pagina-'+v;q.set('vai',id===v||!el?v:id)}
+  else if(el&&id!=='home'&&id!=='non-contarmi'&&id!=='contami')q.set('vai',id);
+  const u=name&&PL.includes(name)?window.__BP+'p/'+name+'.html':window.__BP+(q.toString()?'?'+q.toString():'');
+  if(u!==location.pathname+location.search)history.replaceState(null,'',u)}catch(e){}};
+window.__resync=syncURL;
 const route=()=>{
   const id=decodeURIComponent((window.__h!=null?window.__h:location.hash).slice(1))||'home';
   const el=document.getElementById(id);
@@ -1347,6 +1361,9 @@ const route=()=>{
   nav.classList.remove("show");menu.setAttribute('aria-expanded','false');document.body.classList.remove('lock');
   if(el&&el.id!==v.dataset.view&&el!==v.firstElementChild)el.scrollIntoView();else window.scrollTo(0,0);
   if(v.dataset.view==='laboratori'){place();labSound()}
+  /* l'indirizzo in alto segue la pagina: chi lo copia e lo manda porta lì, con l'anteprima se esiste */
+  window.__last={id,v:v.dataset.view,el:!!el};if(!(window.__r0===undefined&&id==='home'))syncURL();
+  window.__r0=1;
 };
 menu.addEventListener('click',()=>{const o=nav.classList.toggle("show");menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Chiudi il menu':'Apri il menu');document.body.classList.toggle('lock',o);document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px')});
 
@@ -1684,7 +1701,7 @@ document.querySelectorAll('.pr').forEach(b=>b.addEventListener('click',()=>open(
 /* Condividi: link a una pagina con anteprima (p/NOME.html) che apre la pratica */
 const ICS='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
-const shareP=k=>{const t=P[k].t,u=new URL('p/'+k+'.html',location.href.split(/[?#]/)[0]).href;
+const shareP=k=>{const t=P[k].t,u=new URL('p/'+k+'.html',window.__BASE).href;
   const d={title:t+' · Studio MiMesia',text:t+': una pratica guidata di 5 minuti dello Studio MiMesia.',url:u};
   if(navigator.share){navigator.share(d).catch(()=>{});return}
   const ok=()=>toast('Link copiato, incollalo dove vuoi');
@@ -1710,14 +1727,14 @@ const silenceAll=()=>{try{if(bt)stop();if(labsOn)labsOff();relUnlock();if(ac&&ac
 document.addEventListener('visibilitychange',()=>{if(document.hidden)silenceAll()});
 addEventListener('pagehide',silenceAll);
 try{history.scrollRestoration='manual'}catch(e){}
-if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(location.hash){try{history.replaceState(null,'',window.__BP+location.search)}catch(e){}}
 scrollTo(0,0);
-{const q=new URLSearchParams(location.search).get('pratica');if(q){window.__h='#pratiche';try{history.replaceState(null,'',location.pathname)}catch(e){}}}
-{const v=new URLSearchParams(location.search).get('vai');if(v&&/^[a-z-]+$/.test(v)&&document.getElementById(v)){window.__h='#'+v;try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+{const q=new URLSearchParams(location.search).get('pratica');if(q){window.__h='#pratiche';try{history.replaceState(null,'',window.__BP)}catch(e){}}}
+{const v=new URLSearchParams(location.search).get('vai');if(v&&/^[a-z-]+$/.test(v)&&document.getElementById(v)){window.__h='#'+v;try{history.replaceState(null,'',window.__BP)}catch(e){}}}
 addEventListener('hashchange',e=>{if(!e.__v)window.__h=null});
 addEventListener('hashchange',route);route();
  const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- if(IOS)document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const h=a.getAttribute('href');if(h.length<2)return;
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const h=a.getAttribute('href');if(h.length<2)return;
    e.preventDefault();window.__h=h;const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},true);
 }
 
@@ -1918,7 +1935,7 @@ sel('07:30');
    if(window.mmShare)mmShare('Lascia andare un pensiero','lascia-andare','lascia=1')};
  const lsb=document.getElementById('la-share');if(lsb)lsb.addEventListener('click',shareLa);
  /* arrivo da un link condiviso: ?lascia=1 apre subito lo spazio */
- if(new URLSearchParams(location.search).get('lascia')){try{history.replaceState(null,'',location.pathname)}catch(e){}CNT('lascia-arrivo');setTimeout(()=>{try{open()}catch(e){}},700)}
+ if(new URLSearchParams(location.search).get('lascia')){try{history.replaceState(null,'',window.__BP)}catch(e){}CNT('lascia-arrivo');setTimeout(()=>{try{open()}catch(e){}},700)}
  en.addEventListener('click',e=>{const b=e.target.closest('[data-la]');if(!b)return;
   if(b.dataset.la==='condividi'){shareLa();return}
   if(b.dataset.la==='ancora'){SOSON=false;msg.hidden=true;window.gcHit&&gcHit('lascia-andare-ancora','Lascia andare: un altro',true);en.hidden=true;wr.hidden=false;phase='write';setTimeout(()=>ta.focus(),200)}
@@ -1984,7 +2001,7 @@ try{const ST=SITE.sito||{};
 
 /* ===== Manda un respiro / una pratica, con un messaggio dentro il link ===== */
 {const $=id=>document.getElementById(id),ms=$('ms-ov'),arr=$('arr-ov');document.body.append(ms,arr);
- const base=()=>location.href.split(/[?#]/)[0].replace(/index\.html$/,'');
+ const base=()=>window.__BASE;
  const ttl=k=>{const h=document.querySelector('.pr[data-p="'+k+'"] h3');return h?h.textContent.trim():k};
  let cur={kind:'respiro',k:''};
  const pv=()=>{const da=$('ms-da').value.trim()||'Qualcuno';$('ms-pv').textContent=da+(cur.kind==='respiro'?' ti ha mandato un respiro':' ti ha mandato una pratica: '+ttl(cur.k))};
@@ -2008,7 +2025,7 @@ try{const ST=SITE.sito||{};
  const A=window.ARRIVO;if(A){const da=(A.get('da')||'').slice(0,40),m=(A.get('m')||'').slice(0,200),pr=A.get('pratica'),rs=A.get('respiro');
   if((da||m)&&(rs||(pr&&document.querySelector('.pr[data-p="'+pr+'"]')))){
    $('arr-from').textContent=(da||'Qualcuno')+(rs?' ti ha mandato un respiro':' ti ha mandato una pratica: '+ttl(pr));$('arr-m').textContent=m;
-   try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+   try{history.replaceState(null,'',window.__BP+location.hash)}catch(e){}
    $('arr-go').textContent=rs?'Respira':'Inizia la pratica';arr.hidden=false;document.body.classList.add('lock');window.gcHit&&gcHit('arrivo-messaggio','Arrivo con messaggio',true);
    const shut=()=>{arr.hidden=true;document.body.classList.remove('lock')};
    $('arr-skip').addEventListener('click',()=>{shut();if(pr){const c=document.getElementById('pclose');if(c&&document.getElementById('player').classList.contains('show'))c.click()}});
@@ -2065,7 +2082,7 @@ try{const ST=SITE.sito||{};
  else books.innerHTML='<p class="hand">da tenere sul comodino</p><h2 class="st-h">'+E(LET.titolo||'Letture consigliate')+'</h2><p class="soft">'+E(LET.testo||'Libri da tenere sul comodino, divisi per argomento.')+'</p><p class="st-empty">I primi libri consigliati arrivano presto.</p>';
  /* pagine interne */
  const page=$('st-page'),main=$('st-main');
- const share=(title,q)=>{const u=location.href.split(/[?#]/)[0].replace(/index\.html$/,'')+'?'+q;if(navigator.share)navigator.share({title:title+' · Studio MiMesia',url:u}).catch(()=>{});else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(()=>{const t=$('toast');t.textContent='Link copiato';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)});else prompt('Copia il link',u)};
+ const share=(title,q)=>{const u=window.__BASE+'?'+q;if(navigator.share)navigator.share({title:title+' · Studio MiMesia',url:u}).catch(()=>{});else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(()=>{const t=$('toast');t.textContent='Link copiato';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)});else prompt('Copia il link',u)};
  const show=html=>{main.hidden=true;page.hidden=false;page.innerHTML=html;scrollTo(0,0)};
  const showMain=()=>{page.hidden=true;page.innerHTML='';main.hidden=false};
  const render=()=>{if(V.hidden)return;const h=decodeURIComponent((window.__h!=null?window.__h:location.hash).slice(1));let m;
@@ -2084,7 +2101,7 @@ try{const ST=SITE.sito||{};
  addEventListener('hashchange',()=>setTimeout(render,0));
  /* link condivisi: ?leggi=…, ?parola=…, ?stanza=… */
  const Q=new URLSearchParams(location.search),go=Q.get('leggi')?'articolo-'+Q.get('leggi'):Q.get('parola')?'parola-'+Q.get('parola'):Q.get('stanza')?'stanza-'+Q.get('stanza'):'';
- if(go&&document.getElementById(go)){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{window.__h='#'+go;const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},50)}
+ if(go&&document.getElementById(go)){try{history.replaceState(null,'',window.__BP)}catch(e){}setTimeout(()=>{window.__h='#'+go;const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},50)}
 }}
 /* ===== Come lavoro (Chi sono) ===== */
 {const box=document.getElementById('ap-list');if(box){
@@ -2181,15 +2198,15 @@ try{const ST=SITE.sito||{};
    try{const r=await api('/domande/'+id,{method:b.dataset.a==='elimina'?'DELETE':'POST'});if(!r.ok)throw 0;if(b.dataset.a==='elimina'){ADM=ADM.filter(x=>String(x.id)!==id)}else if(q){q.letta=1}drawAdm()}catch(x){}});
  const chk=()=>{if(V.hidden)return;const h=decodeURIComponent((window.__h!=null?window.__h:location.hash).slice(1));if(h==='area-riservata')showAdm()};
  addEventListener('hashchange',()=>setTimeout(chk,5));
- if(new URLSearchParams(location.search).has('area-riservata')){try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(()=>{window.__h='#area-riservata';const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},60)}
+ if(new URLSearchParams(location.search).has('area-riservata')){try{history.replaceState(null,'',window.__BP)}catch(e){}setTimeout(()=>{window.__h='#area-riservata';const ev=new HashChangeEvent('hashchange');ev.__v=true;dispatchEvent(ev)},60)}
 }}
 });
 </script>
 <script id="condividi-js">
 /* Condivisione con anteprima: usa p/<nome>.html (creata su GitHub da strumenti/anteprime.py) se esiste */
 (function(){
- const base=()=>location.href.split(/[?#]/)[0].replace(/index\.html$/,'');
- let LIST=null;const list=()=>LIST||(LIST=fetch('p/elenco.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]));
+ const base=()=>window.__BASE;
+ let LIST=null;const list=()=>LIST||(LIST=fetch('p/elenco.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(L=>{window.__PL=Array.isArray(L)?L:[];window.__resync&&window.__r0&&__resync();return window.__PL}));
  list();
  const toast=m=>{const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)};
  window.mmShare=async(title,name,fallbackQ)=>{
