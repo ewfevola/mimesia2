@@ -13,9 +13,14 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta name="claude:search" content="Sito web a più pagine di uno studio di psicologia e psicoterapia a Cinisi, centrato su respiro e laboratori di gruppo. Si apre con una guida al respiro animata, poi un selettore che suggerisce da dove iniziare; pagine Chi sono con storia e formazione, Laboratori con cerchio interattivo e calendario, galleria dello studio e contatti. Toni viola, arancione e verde.">
 <meta name="description" content="MiMesia, Studio di Psicologia e Psicoterapia della Dott.ssa Caterina Vitale a Cinisi (PA). Meditazione, scrittura, Costellazioni Familiari, laboratori esperienziali e psicoterapia.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="font/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<style id="font-locali">
+/* caratteri ospitati sul sito (nessuna richiesta ai server di Google) · licenza SIL OFL, vedi font/OFL-*.txt */
+@font-face{font-family:"Fraunces";src:url("font/fraunces.woff2") format("woff2");font-style:normal;font-weight:300 500;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("font/fraunces-italic.woff2") format("woff2");font-style:italic;font-weight:300 500;font-display:swap}
+@font-face{font-family:"Figtree";src:url("font/figtree.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf9fa,#1a1424);--ink:light-dark(#2e2338,#efe9f3);--soft:light-dark(#6a5d75,#bfb3c9);--lav:light-dark(#eee7f2,#2a2135);--lav2:light-dark(#b9a2d2,#8c74a8);--indigo:#4a3a63;--candle:#e07d4a;--sage:light-dark(#8c74a8,#d4b3ec);--line:light-dark(#e4dce9,#3a3046)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
